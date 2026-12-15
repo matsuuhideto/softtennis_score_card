@@ -97,6 +97,11 @@ nav button[aria-current=true]{background:var(--clay);color:#fff}
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:12px}
 .done{background:var(--card);border:2px solid var(--clay);border-radius:16px;padding:18px;text-align:center}
 .done .r{font-size:28px;font-weight:800;margin:4px 0}
+.win.one{grid-template-columns:minmax(0,1fr)}#wGo.gMe{background:var(--clay)}#wGo.gOpp{background:light-dark(#2f5d8a,#3a6a98)}
+.chip.cOpp{border-color:color-mix(in srgb,var(--opp) 50%,var(--line))}.chip.cMe{border-color:color-mix(in srgb,var(--clay) 50%,var(--line))}
+.ft{display:grid;grid-template-columns:minmax(0,1fr) 48px 2.6em 48px;gap:8px;align-items:center;margin:6px 0}.ft span{font-size:14px;font-weight:700}.ft output{font:800 24px "M PLUS Rounded 1c";text-align:center}.ft button{border-radius:99px;font-weight:700;padding:0}
+.rq{display:contents}.opd summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px}.seg button{border:0;border-radius:0;min-width:96px;font-weight:700}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .btnP{background:var(--clay);color:#fff;border-color:var(--clay);font-weight:700}
 .grp.adv>b::after{content:"上級";margin-left:6px;font-size:11px;background:var(--opp);color:#fff;border-radius:6px;padding:1px 6px;vertical-align:2px}
 .fm{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px;align-items:center;margin-bottom:6px}.fm>span{font-size:14px;font-weight:700}
@@ -104,22 +109,22 @@ nav button[aria-current=true]{background:var(--clay);color:#fff}
 #advBtn[aria-pressed=true]{background:light-dark(#2f5d8a,#3a6a98);color:#fff;border-color:transparent}
 </style>
 <section class="panel wrap" id="input">
- <div id="gSrv"><div class="grp"><b>① 自分たちのサーブ</b><div class="chips" data-k="sv">
+ <div class="grp" id="gSv"><b id="svTitle">① サーブ</b><div class="chips" data-k="sv">
   <button class="chip" data-v="1">1本目が入った<small>ファースト</small></button>
   <button class="chip" data-v="2">2本目が入った<small>セカンド</small></button>
-  <button class="chip df dfBtn">2本ともミス<small>ダブルフォルト→すぐ記録</small></button></div></div>
- <div class="grp adv"><b>サーブのコース</b><div class="chips" data-k="svc"><button class="chip" data-v="center">センター<small>真ん中</small></button><button class="chip" data-v="body">ボディ<small>体の正面</small></button><button class="chip" data-v="wide">ワイド<small>外側</small></button></div></div></div>
- <div id="gRcv"><div class="grp"><b>① レシーブ <small>相手のサーブ</small></b><div class="chips"><button class="chip df dfBtn">相手のダブルフォルト<small>→すぐ記録</small></button></div></div>
- <div class="grp adv"><b>レシーブのコース <small>だれのどこへ返した？</small></b><div class="chips" data-k="rcv"><button class="chip" data-v="bf">後衛フォア<small>相手後衛のフォア側</small></button><button class="chip" data-v="bb">後衛バック<small>相手後衛のバック側</small></button><button class="chip" data-v="ff">前衛フォア<small>相手前衛のフォア側</small></button><button class="chip" data-v="fb">前衛バック<small>相手前衛のバック側</small></button><button class="chip" data-v="atk">前衛アタック<small>前衛の体をねらう</small></button><button class="chip" data-v="lob">前衛越えロブ<small>前衛の頭の上をこす</small></button><button class="chip" data-v="tb">後衛側ツイスト</button><button class="chip" data-v="tc">センターツイスト</button><button class="chip" data-v="tf">前衛側ツイスト</button></div></div></div>
- <div class="grp adv"><b>ラリーの数 <small>サーブも1回と数える</small></b><div class="rally"><button id="rMinus" aria-label="1へらす">−</button><output id="rN">—</output><button id="rPlus" aria-label="1ふやす">＋</button><button class="q" data-r="1">1</button><button class="q" data-r="3">3</button><button class="q" data-r="5">5</button><button class="q" data-r="10">10</button></div></div>
- <div class="grp"><b>② どうやって決まった？</b><div class="chips" data-k="how">
+  <button class="chip df" data-v="0">2本ともミス<small>ダブルフォルト</small></button></div></div>
+ <div class="grp adv" id="gSvc"><b>サーブのコース</b><div class="chips" data-k="svc"><button class="chip" data-v="center">センター<small>真ん中</small></button><button class="chip" data-v="body">ボディ<small>体の正面</small></button><button class="chip" data-v="wide">ワイド<small>外側</small></button></div></div>
+ <div class="grp adv" id="gSf1" hidden><b>1本目のミス <small>どうミスした？</small></b><div class="chips" data-k="sf1"><button class="chip" data-v="net">ネット</button><button class="chip" data-v="long">ロング</button><button class="chip" data-v="side">サイドアウト</button><button class="chip" data-v="center">センター側アウト</button><button class="chip" data-v="foot">フットフォルト</button><button class="chip" data-v="other">その他</button></div></div>
+ <div class="grp adv" id="gSf2" hidden><b>2本目のミス</b><div class="chips" data-k="sf2"><button class="chip" data-v="net">ネット</button><button class="chip" data-v="long">ロング</button><button class="chip" data-v="side">サイドアウト</button><button class="chip" data-v="center">センター側アウト</button><button class="chip" data-v="foot">フットフォルト</button><button class="chip" data-v="other">その他</button></div></div>
+ <div class="grp adv" id="gRcv"><b id="rcvTitle">② レシーブのコース</b><div class="chips" data-k="rcv"><button class="chip" data-v="bf">後衛フォア<small>相手後衛のフォア側</small></button><button class="chip" data-v="bb">後衛バック<small>相手後衛のバック側</small></button><button class="chip" data-v="ff">前衛フォア<small>相手前衛のフォア側</small></button><button class="chip" data-v="fb">前衛バック<small>相手前衛のバック側</small></button><button class="chip" data-v="atk">前衛アタック<small>前衛の体をねらう</small></button><button class="chip" data-v="lob">前衛越えロブ<small>前衛の頭の上をこす</small></button><button class="chip" data-v="clob">センターロブ<small>2人の間の上をこす</small></button><button class="chip" data-v="tb">後衛側ツイスト</button><button class="chip" data-v="tc">センターツイスト</button><button class="chip" data-v="tf">前衛側ツイスト</button></div></div>
+ <div class="grp" id="gAct"><b>③ 最後に打った人</b><div class="chips" data-k="act" id="actChips"></div></div>
+ <div class="grp" id="gRes"><b>④ 結果</b><div class="chips" data-k="how">
   <button class="chip" data-v="nice">ナイスショット<small>相手が取れない球</small></button>
   <button class="chip" data-v="miss">ミス<small>ネットやアウト</small></button></div></div>
- <div class="grp" id="gWho"><b>③ 最後に打ったのは？ <small>決めた人・ミスした人</small></b><div class="chips" data-k="who">
-  <button class="chip" data-v="front">前衛<small>ネットの近く</small></button>
-  <button class="chip" data-v="back">後衛<small>うしろで打ち合う</small></button></div></div>
- <div class="grp" id="gAct" hidden><b>③ 最後に打ったのは？ <small>決めた人・ミスした人</small></b><div class="chips" data-k="act" id="actChips"></div></div>
- <div class="grp"><b>④ 打ち方</b><div class="chips" data-k="shot">
+ <div class="grp" id="gMiss" hidden><b>ミスの種類 <small>左右は打った人から見て</small></b><div class="chips" data-k="miss">
+  <button class="chip" data-v="net">ネット</button><button class="chip" data-v="left">左サイドアウト</button><button class="chip" data-v="long">バックアウト<small>うしろに出た</small></button><button class="chip" data-v="right">右サイドアウト</button><button class="chip" data-v="other">その他</button></div>
+  <div class="chips" data-k="lure" style="margin-top:8px"><button class="chip lure" data-v="1">前衛の動きで誘ったミス<small>ポーチに出るふり・フェイントなど</small></button></div></div>
+ <div class="grp" id="gShot"><b>⑤ 打ち方</b><div class="chips" data-k="shot">
   <button class="chip" data-v="serve">サーブ</button>
   <button class="chip" data-v="receive">レシーブ<small>サーブを返す</small></button>
   <button class="chip" data-v="stroke">ストローク<small>バウンド後に打つ</small></button>
@@ -129,11 +134,14 @@ nav button[aria-current=true]{background:var(--clay);color:#fff}
   <button class="chip" data-v="midlob">中ロブ<small>前衛の頭の上をこす</small></button></div></div>
  <div class="grp adv" id="gVh" hidden><b>ボレーの高さ</b><div class="chips" data-k="vh"><button class="chip" data-v="low">ローボレー<small>ひざより低い</small></button><button class="chip" data-v="mid">ボレー<small>腰〜胸の高さ</small></button><button class="chip" data-v="high">ハイボレー<small>肩より高い</small></button></div></div>
  <div class="grp" id="gHand" hidden><b>フォア・バック <small>どっちで打った？</small></b><div class="chips" data-k="hand"><button class="chip" data-v="fh">フォアハンド</button><button class="chip" data-v="bh">バックハンド</button></div></div>
- <div class="grp" id="gMiss" hidden><b>⑤ ミスの種類 <small>左右は打った人から見て</small></b><div class="chips" data-k="miss">
-  <button class="chip" data-v="net">ネット</button><button class="chip" data-v="left">左サイドアウト</button><button class="chip" data-v="long">バックアウト<small>うしろに出た</small></button><button class="chip" data-v="right">右サイドアウト</button><button class="chip" data-v="other">その他</button></div></div>
- <p class="muted" style="margin:0">②〜⑤はわかる分だけでOK。最後に、どっちの得点かを押すと記録されます。</p>
- <div class="win"><button id="wMe"></button><button id="wOpp"></button></div>
- <div class="row"><button id="undo">↶ 1つ戻す</button><span class="muted" id="ptCount"></span><button id="swapBtn" hidden></button><button id="advBtn" aria-pressed="false">上級者モード</button><button id="newBtn">新しい試合</button></div>
+ <div class="grp adv" id="gRally"><b>ラリーの数 <small id="rHint">サーブも1回と数える</small></b><div class="rally"><button id="rMinus" aria-label="へらす">−</button><output id="rN">—</output><button id="rPlus" aria-label="ふやす">＋</button><span id="rQuick" class="rq"></span></div></div>
+ <div class="grp adv" id="gFt"><b>前衛がボレー・スマッシュで触った回数 <small>決まった球もふくむ</small></b>
+  <div class="ft"><span id="ftMeL"></span><button data-ft="me" data-d="-1" aria-label="へらす">−</button><output id="ftMe">0</output><button data-ft="me" data-d="1" aria-label="ふやす">＋</button></div>
+  <div class="ft"><span id="ftOppL"></span><button data-ft="opp" data-d="-1" aria-label="へらす">−</button><output id="ftOpp">0</output><button data-ft="opp" data-d="1" aria-label="ふやす">＋</button></div></div>
+ <p class="muted" id="hint" style="margin:0"></p>
+ <div class="win" id="winTwo"><button id="wMe"></button><button id="wOpp"></button></div>
+ <div class="win one" id="winOne" hidden><button id="wGo"></button></div>
+ <div class="row"><button id="undo">↶ 1つ戻す</button><span class="muted" id="ptCount"></span><button id="swapS" hidden>サーブの人を入れかえ</button><button id="swapR" hidden>レシーブの左右を入れかえ</button><button id="advBtn" aria-pressed="false">上級者モード</button><button id="newBtn">新しい試合</button></div>
 </section>
 <section class="panel wrap" id="doneBox" hidden></section>
 
@@ -142,6 +150,9 @@ nav button[aria-current=true]{background:var(--clay);color:#fff}
 .setup label{display:grid;gap:4px;font-weight:700;font-size:14px}
 .setup input,.setup select,.setup textarea,textarea.act{width:100%;border:2px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);min-height:44px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.side label{text-align:start}.side{min-width:0;text-align:start;border:2px solid var(--line);border-radius:12px;padding:8px 12px 12px;margin:0;display:grid;gap:10px}.side legend{font-weight:800;padding:0 6px;color:var(--clay)}.side.opp legend{color:light-dark(#2f5d8a,#7fb0e0)}
+.prow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.8fr);gap:10px}
+@media(max-width:600px){.prow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.prow label:first-child{grid-column:1/-1}}
 .plrow{display:grid;gap:12px;border-left:4px solid var(--clay);padding-left:12px}
 .prev{background:color-mix(in srgb,var(--ball) 25%,transparent);border-radius:10px;padding:10px;font-size:14px}
 @media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
@@ -149,12 +160,20 @@ nav button[aria-current=true]{background:var(--clay);color:#fff}
 <section class="wrap" id="setupBox" hidden>
  <form class="setup" id="setup">
   <h2>新しい試合をはじめる</h2>
-  <div class="two"><label>自分たち（ペア名）<input id="sMe" required value="自分たち"></label><label>相手<input id="sOpp" required value="相手"></label></div>
   <div class="two"><label>試合の長さ<select id="sFmt"><option value="1n">1ゲームマッチ（4点先取）</option><option value="1">1ゲームマッチ（7点・ファイナルゲームのみ）</option><option value="3">3ゲームマッチ（2ゲーム先に取ったら勝ち）</option><option value="5">5ゲームマッチ（3ゲーム先に取ったら勝ち）</option><option value="7" selected>7ゲームマッチ（4ゲーム先に取ったら勝ち）</option><option value="9">9ゲームマッチ（5ゲーム先に取ったら勝ち）</option></select></label>
   <label>種目<select id="sKind"><option value="d">ダブルス（2人ペア）</option><option value="s">シングルス（1人）</option></select></label></div>
-  <div id="sPlRow" class="plrow"><div class="two"><label>選手1の名前<input id="sP0" placeholder="例：山田"></label><label>選手1のポジション<select id="sPos0"><option value="back">後衛</option><option value="front">前衛</option></select></label></div>
-  <div class="two"><label>選手2の名前<input id="sP1" placeholder="例：佐藤"></label><label>選手2のポジション<select id="sPos1"><option value="front">前衛</option><option value="back">後衛</option></select></label></div>
-  <div class="two"><label>ペアで先にサーブを打つ人<select id="sFs"><option value="0">選手1</option><option value="1">選手2</option></select></label><label>右サイドでレシーブする人<select id="sRr"><option value="0">選手1</option><option value="1">選手2</option></select></label></div></div>
+  <fieldset class="side"><legend>自分たち</legend>
+   <div class="prow"><label>選手1の名前<input id="sP0" list="dlN" autocomplete="off" placeholder="例：山田"></label><label>所属（チーム・学校）<input id="sT0" list="dlT" autocomplete="off" placeholder="例：さくら中"></label><label class="dbl">ポジション<select id="sPos0"><option value="back">後衛</option><option value="front">前衛</option></select></label></div>
+   <div class="prow dbl"><label>選手2の名前<input id="sP1" list="dlN" autocomplete="off" placeholder="例：佐藤"></label><label>所属（チーム・学校）<input id="sT1" list="dlT" autocomplete="off"></label><label>ポジション<select id="sPos1"><option value="front">前衛</option><option value="back">後衛</option></select></label></div>
+   <div class="two dbl"><label>ペアで先にサーブを打つ人<select id="sFs"><option value="0">選手1</option><option value="1">選手2</option></select></label><label>右サイドでレシーブする人<select id="sRr"><option value="0">選手1</option><option value="1">選手2</option></select></label></div>
+  </fieldset>
+  <fieldset class="side opp"><legend>相手</legend>
+   <div class="prow"><label>選手1の名前<input id="sO0" list="dlN" autocomplete="off" placeholder="例：青葉A"></label><label>所属（チーム・学校）<input id="sOT0" list="dlT" autocomplete="off" placeholder="例：青葉中"></label><label class="dbl">ポジション<select id="sOPos0"><option value="back">後衛</option><option value="front">前衛</option></select></label></div>
+   <div class="prow dbl"><label>選手2の名前<input id="sO1" list="dlN" autocomplete="off" placeholder="例：青葉B"></label><label>所属（チーム・学校）<input id="sOT1" list="dlT" autocomplete="off"></label><label>ポジション<select id="sOPos1"><option value="front">前衛</option><option value="back">後衛</option></select></label></div>
+   <div class="two dbl"><label>相手で先にサーブを打つ人<select id="sOfs"><option value="0">選手1</option><option value="1">選手2</option></select></label><label>相手の右サイドでレシーブする人<select id="sOrr"><option value="0">選手1</option><option value="1">選手2</option></select></label></div>
+  </fieldset>
+  <datalist id="dlN"></datalist><datalist id="dlT"></datalist>
+  <p class="muted" style="margin:0">選手は「名前＋所属」で区別して、選手ごとの成績を残します。前に入力した選手は候補に出て、所属とポジションも自動で入ります。名前が空欄の選手は、その試合だけの記録になります。順番がちがったら、試合中に「入れかえ」ボタンで直せます。</p>
   <div class="two"><label>最初にサーブするのは<select id="sFirst"><option value="me">自分たち</option><option value="opp">相手</option></select></label><label>日付・大会名<input id="sEvt" placeholder="例：新人戦 2回戦"></label></div>
   <label>記録のくわしさ<select id="sMode"><option value="0">ふつう（かんたん）</option><option value="1">上級者（陣形・ラリー数・コースなども記録）</option></select></label>
   <div class="two" id="sFmRow" hidden><label>自分たちの基本陣形<select id="sFmMe"><option value="gankou">雁行陣（前衛＋後衛）</option><option value="dback">ダブル後衛</option><option value="dfront">ダブル前衛</option></select></label><label>相手の基本陣形<select id="sFmOpp"><option value="gankou">雁行陣（前衛＋後衛）</option><option value="dback">ダブル後衛</option><option value="dfront">ダブル前衛</option></select></label></div>
@@ -232,6 +251,9 @@ dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:6px 12px;font-size:1
 <dt>前衛アタック</dt><dd>相手前衛の体をねらって強く打つレシーブ。</dd>
 <dt>前衛越えロブ</dt><dd>相手前衛の頭の上をこえるように上げるレシーブ。</dd>
 <dt>ツイスト</dt><dd>横回転をかけて短く落とし、はねる向きを変えるレシーブ。後衛側・センター・前衛側のどこに落としたかで記録する。</dd>
+<dt>センターロブ</dt><dd>相手の2人の間（コートの真ん中）の上をこえるように上げるロブ。</dd>
+<dt>前衛の動きで誘ったミス</dt><dd>前衛がポーチに出るふりやフェイントで相手をあせらせ、ミスさせたポイント。前衛の働きとして数える。</dd>
+<dt>フットフォルト</dt><dd>サーブを打つときにベースラインをふむなどの反則。</dd>
 <dt>ラリーの数</dt><dd>そのポイントで、両方あわせて何回打ったか。サーブも1回と数える。</dd>
 </dl><p class="muted">記録はこの端末の中だけに保存されます。機種変更の前には「試合一覧」からバックアップを保存してください。</p></details></footer>
 
@@ -250,7 +272,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+'/'+(d.getMonth()+1)+
 const nm=(m,s)=>s==='me'?m.me:m.opp;
 
 /* ---- 大人モード（ダーク＋大人向けの言葉） ---- */
-const AD={"自分たちのサーブで得点": "サービスゲーム得点率", "相手のサーブで得点（レシーブ）": "レシーブゲーム得点率", "1本目サーブが入った": "ファーストサーブ確率", "1本目のサーブが入った": "ファーストサーブ確率", "1本目が入った": "ファースト", "2本目が入った": "セカンド", "2本ともミス": "ダブルフォルト", "どうやって決まった？": "決まり方", "最後に打ったのは？": "打球者", "決めた人・ミスした人": "", "ナイスショット": "エース", "どうやって点を取った？": "得点の内訳", "どうやって点を取られた？": "失点の内訳", "自分たちのミス": "自ペアのエラー", "相手のミス": "相手のエラー", "決められた": "被エース", "ふりかえり": "分析", "ここがポイント": "分析コメント", "次の練習でやること": "次回の練習課題", "今日の目標": "本日の目標", "記録する": "スコア入力", "ことばの説明（用語集）": "用語集", "新しい試合をはじめる": "新規試合", "新しい試合": "新規試合", "試合開始": "開始", "勝ち！おつかれさま。": "勝利", "負け。次につなげよう。": "敗戦", "自分たち": "自ペア", "決めた": "エース", "ミス": "エラー", "ラリーの数": "ラリー数", "サーブも1回と数える": "サーブを含む", "だれのどこへ返した？": "", "左右は打った人から見て": "左右は打球者基準", "②〜⑤はわかる分だけでOK。最後に、どっちの得点かを押すと記録されます。": "②〜⑤は任意入力。得点したペアを押すと確定します。", "1つ戻す": "取り消し", "最後のポイントを戻す": "直前のポイントを取り消し", "見本の試合を見てみる": "サンプルデータを表示", "見本データです": "サンプルデータ", "実際の試合ではありません。": "", "上級者モード": "詳細モード", "上級者の分析": "詳細分析", "記録のくわしさ": "記録レベル", "ふつう（かんたん）": "標準", "上級者（陣形・ラリー数・コースなども記録）": "詳細（陣形・ラリー数・コース）", "先に取ったら勝ち": "先取", "決めた打ち方": "エースの打ち方", "ミスした打ち方": "エラーの打ち方", "ふりかえりから、次にやることを1つ決めよう。次の試合をはじめるときに表示されます。": "分析結果から次回の課題を1つ設定。次の試合開始時に表示されます。", "前の試合で決めた「次の練習でやること」": "前回の練習課題", "レシーブ練習がカギ。": "レシーブ強化が課題。", "まずは入れることを優先して練習しよう。": "確率の改善が課題。", "おつかれさま": ""},EX=new Set(["真ん中", "体の正面", "外側", "ななめ", "まっすぐ", "短く", "ネットの近く", "うしろで打ち合う", "サーブを返す", "バウンド後に打つ", "ノーバウンドで打つ", "上から強く打つ", "高く上げる", "前衛の頭の上をこす", "ひざより低い", "腰〜胸の高さ", "肩より高い", "うしろに出た", "ファースト", "セカンド", "前衛の体をねらう", "相手後衛のフォア側", "相手後衛のバック側", "相手前衛のフォア側", "相手前衛のバック側", "相手が取れない球", "ネットやアウト", "→すぐ記録", "前衛＋後衛", "ダブルフォルト→すぐ記録"]);
+const AD={"自分たちのサーブで得点": "サービスゲーム得点率", "相手のサーブで得点（レシーブ）": "レシーブゲーム得点率", "1本目サーブが入った": "ファーストサーブ確率", "1本目のサーブが入った": "ファーストサーブ確率", "1本目が入った": "ファースト", "2本目が入った": "セカンド", "2本ともミス": "ダブルフォルト", "どうやって決まった？": "決まり方", "最後に打ったのは？": "打球者", "決めた人・ミスした人": "", "ナイスショット": "エース", "どうやって点を取った？": "得点の内訳", "どうやって点を取られた？": "失点の内訳", "自分たちのミス": "自ペアのエラー", "相手のミス": "相手のエラー", "決められた": "被エース", "ふりかえり": "分析", "ここがポイント": "分析コメント", "次の練習でやること": "次回の練習課題", "今日の目標": "本日の目標", "記録する": "スコア入力", "ことばの説明（用語集）": "用語集", "新しい試合をはじめる": "新規試合", "新しい試合": "新規試合", "試合開始": "開始", "勝ち！おつかれさま。": "勝利", "負け。次につなげよう。": "敗戦", "自分たち": "自ペア", "決めた": "エース", "ミス": "エラー", "ラリーの数": "ラリー数", "サーブも1回と数える": "サーブを含む", "だれのどこへ返した？": "", "左右は打った人から見て": "左右は打球者基準", "③最後に打った人と④結果を選ぶと、どちらの得点か自動で決まります。わからないときは下のボタンで記録できます。": "③打球者と④結果で得点側を自動判定。不明時は下のボタンで記録。", "1つ戻す": "取り消し", "最後のポイントを戻す": "直前のポイントを取り消し", "見本の試合を見てみる": "サンプルデータを表示", "見本データです": "サンプルデータ", "実際の試合ではありません。": "", "上級者モード": "詳細モード", "上級者の分析": "詳細分析", "記録のくわしさ": "記録レベル", "ふつう（かんたん）": "標準", "上級者（陣形・ラリー数・コースなども記録）": "詳細（陣形・ラリー数・コース）", "先に取ったら勝ち": "先取", "決めた打ち方": "エースの打ち方", "ミスした打ち方": "エラーの打ち方", "ふりかえりから、次にやることを1つ決めよう。次の試合をはじめるときに表示されます。": "分析結果から次回の課題を1つ設定。次の試合開始時に表示されます。", "前の試合で決めた「次の練習でやること」": "前回の練習課題", "レシーブ練習がカギ。": "レシーブ強化が課題。", "まずは入れることを優先して練習しよう。": "確率の改善が課題。", "おつかれさま": ""},EX=new Set(["真ん中", "体の正面", "外側", "ななめ", "まっすぐ", "短く", "ネットの近く", "うしろで打ち合う", "サーブを返す", "バウンド後に打つ", "ノーバウンドで打つ", "上から強く打つ", "高く上げる", "前衛の頭の上をこす", "ひざより低い", "腰〜胸の高さ", "肩より高い", "うしろに出た", "ファースト", "セカンド", "前衛の体をねらう", "相手後衛のフォア側", "相手後衛のバック側", "相手前衛のフォア側", "相手前衛のバック側", "相手が取れない球", "ネットやアウト", "→すぐ記録", "前衛＋後衛", "ダブルフォルト→すぐ記録"]);
 const ADre=new RegExp(Object.keys(AD).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
 const orig=new WeakMap();let pro=false;try{pro=localStorage.getItem('stn-mode')==='pro'}catch(e){}
 function tone(){mo.disconnect();const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
@@ -271,21 +293,32 @@ function replay(m){
  const server=fin?null:f?(Math.floor(cur.length/2)%2===0?base:oth(base)):base;
  return{g,c,gi,games,fin,final:f,server,t:f?7:4,n};
 }
-function roles(m,r){if(!m.pl||m.singles||!r.server)return{};const i=r.c.me+r.c.opp;
- if(r.server==='me'){const k=r.final?Math.floor(Math.floor(i/2)/2):Math.floor(i/2);return{ps:k%2===0?(m.fs||0):1-(m.fs||0)}}
- return{pr:i%2===0?(m.rr||0):1-(m.rr||0)}}
-function who2(m,r){if(!r.server)return'';const ro=roles(m,r),i=r.c.me+r.c.opp;
- if(ro.ps!=null)return'　サーブ：'+m.pl[ro.ps].n;
- if(ro.pr!=null)return'　サーブ：'+m.opp+'／レシーブ：'+m.pl[ro.pr].n+'（'+(i%2===0?'右':'左')+'）';
- return'　サーブ：'+nm(m,r.server)}
+function roles(m,r){if(!r.server)return{};if(m.singles){const o={};if(r.server==='me'){if(m.pl)o.ps=0;if(m.op)o.opr=0}else{if(m.op)o.ops=0;if(m.pl)o.pr=0}return o}const i=r.c.me+r.c.opp,k=r.final?Math.floor(Math.floor(i/2)/2):Math.floor(i/2),o={},sv=f=>k%2===0?(f||0):1-(f||0),rc=f=>i%2===0?(f||0):1-(f||0);
+ if(r.server==='me'){if(m.pl)o.ps=sv(m.fs);if(m.op)o.opr=rc(m.orr)}else{if(m.op)o.ops=sv(m.ofs);if(m.pl)o.pr=rc(m.rr)}return o}
+function srName(m,r){const ro=roles(m,r);return[r.server==='me'?(ro.ps!=null?m.pl[ro.ps].n:m.me):(ro.ops!=null?m.op[ro.ops].n:m.opp),r.server==='me'?(ro.opr!=null?m.op[ro.opr].n:m.opp):(ro.pr!=null?m.pl[ro.pr].n:m.me)]}
+function who2(m,r){if(!r.server)return'';const[a,b]=srName(m,r),i=r.c.me+r.c.opp;return'　サーブ：'+a+'／レシーブ：'+b+'（'+(i%2===0?'右':'左')+'）'}
 function callTxt(r,m){const{c,t}=r;if(c.me>=t-1&&c.opp>=t-1){if(c.me===c.opp)return'デュース';return'アドバンテージ '+nm(m,c.me>c.opp?'me':'opp')}return c.me+' - '+c.opp}
 function badge(r,m){if(r.fin)return'';for(const s of['me','opp']){const a=r.c[s]+1,b=r.c[oth(s)];if(a>=r.t&&a-b>=2)return(r.g[s]+1>=r.n?'マッチポイント':'ゲームポイント')+'（'+nm(m,s)+'）'}return''}
 
 /* ---- 記録画面 ---- */
+function ensureOp(m){if(m.singles)return;if(!m.pl){m.pl=[{n:'後衛',pos:'back'},{n:'前衛',pos:'front'}];m.fs=0;m.rr=0}if(!m.op){m.op=[{n:'相手後衛',pos:'back'},{n:'相手前衛',pos:'front'}];m.ofs=0;m.orr=0}}
+function actors(m){if(m.singles)return[{id:'p0',side:'me',n:m.me},{id:'o0',side:'opp',n:m.opp}];return m.pl.map((q,i)=>({id:'p'+i,side:'me',n:q.n,pos:q.pos})).concat(m.op.map((q,i)=>({id:'o'+i,side:'opp',n:q.n,pos:q.pos})))}
+function actorName(m,a){if(!a)return'';const ix=+a.slice(1);if(m.singles)return a[0]==='p'?m.me:m.opp;const L=a[0]==='p'?m.pl:m.op;return L&&L[ix]?L[ix].n:''}
+function dWin(r,s){if(!r.server)return null;if(s.sv==='0')return oth(r.server);if(s.act&&s.how){const sd=s.act[0]==='p'?'me':'opp';return s.how==='nice'?sd:oth(sd)}return null}
+function parity(r,s){if(!s.act||!r.server)return null;return(s.act[0]==='p'?'me':'opp')===r.server}
+function frontName(L,d){if(!L)return d;const f=L.filter(q=>q.pos==='front');return f.length===1?f[0].n+'（前衛）':d}
+function makePoint(m,r,s,wf){const w=dWin(r,s)||wf;if(!w)return null;const df=s.sv==='0';
+ const p={w,srv:r.server,sv:s.sv!=null?+s.sv:null,t:Date.now()};Object.assign(p,roles(m,r));
+ if(df){p.how='miss';p.shot='serve';p.miss=null;p.hand=null;const si=r.server==='me'?p.ps:p.ops;p.actor=(r.server==='me'?'p':'o')+(si??0)}
+ else{p.how=s.how||null;p.shot=s.shot||null;p.miss=s.how==='miss'?(s.miss||null):null;p.hand=s.shot&&s.shot!=='serve'?(s.hand||null):null;if(s.how==='miss'&&s.lure)p.lure=true;if(s.act)p.actor=s.act}
+ if(p.actor){const sd=p.actor[0]==='p'?'me':'opp',ix=+p.actor.slice(1),L=sd==='me'?m.pl:m.op;p.who=!df&&!m.singles&&L&&L[ix]?L[ix].pos:null;if(sd==='me'){p.pa=ix;p.oa=null}else{p.oa=ix;p.pa=null}}
+ if(m.adv){const ins=s.sv==='1'||s.sv==='2';Object.assign(p,{svc:ins?(s.svc||null):null,sf1:(s.sv==='2'||df)?(s.sf1||null):null,sf2:df?(s.sf2||null):null,rcv:df?null:(s.rcv||null),vh:s.shot==='volley'?(s.vh||null):null,rally:df?null:(s.rally||(s.shot==='serve'?1:s.shot==='receive'?2:null))});
+  if(!m.singles&&!df){let a=s.ftm,b=s.fto;const fv=p.actor&&p.who==='front'&&(p.shot==='volley'||p.shot==='smash');if(fv&&p.actor[0]==='p')a=Math.max(a||0,1);if(fv&&p.actor[0]==='o')b=Math.max(b||0,1);p.ftm=a??null;p.fto=b??null}}
+ return p}
 function renderRec(){
  const m=M[curId];$('#setupBox').hidden=!!m&&!showSetup;$('#input').hidden=!m||showSetup;$('#doneBox').hidden=true;$('.board').hidden=!m||showSetup;
  if(showSetup||!m){renderSetup();$('#setupBox').hidden=false;return}
- const r=replay(m);
+ ensureOp(m);const r=replay(m),i=r.c.me+r.c.opp;
  $('#nmMe').innerHTML=(r.server==='me'?'<i class="sv" title="サーブ"></i>':'')+esc(m.me);
  $('#nmOpp').innerHTML=(r.server==='opp'?'<i class="sv" title="サーブ"></i>':'')+esc(m.opp);
  $('#gMe').textContent=r.g.me;$('#gOpp').textContent=r.g.opp;
@@ -295,11 +328,24 @@ function renderRec(){
  $('#fmtInfo').textContent=m.fmt+'ゲームマッチ'+(m.fmt===1?(m.nf?'（4点）':'（7点）'):'')+'・'+(m.singles?'シングルス':'ダブルス')+(m.evt?'・'+m.evt:'')+(m.adv&&!m.singles&&FM[m.fmMe]?'・陣形 '+FM[m.fmMe]+' vs '+(FM[m.fmOpp]||''):'');
  $('#goalInfo').textContent=m.goal?'目標：'+m.goal:'';
  $('#wMe').textContent=m.me+' の得点';$('#wOpp').textContent=m.opp+' の得点';
- $('#gWho').hidden=!!m.singles||!!m.pl;$('#gAct').hidden=!m.pl||!!m.singles;
- const sw=$('#swapBtn');sw.hidden=!m.pl||!!m.singles||!!r.fin;sw.textContent=r.server==='me'?'サーブの人を入れかえ':'レシーブの左右を入れかえ';$('#gMiss').hidden=sel.how!=='miss';
- $$('.grp.adv').forEach(e=>e.hidden=!m.adv);$('#gSrv').hidden=r.server!=='me';$('#gRcv').hidden=r.server!=='opp';$('#gVh').hidden=!(m.adv&&sel.shot==='volley');$('#gHand').hidden=!sel.shot||sel.shot==='serve';$('#rN').textContent=sel.rally||'—';
+ if(r.server){const[sN,rN]=srName(m,r);$('#svTitle').innerHTML='① サーブ <small>'+esc(sN)+'</small>';$('#rcvTitle').innerHTML='② レシーブのコース <small>'+esc(rN)+'（'+(i%2===0?'右':'左')+'）</small>'}
+ const par=parity(r,sel);if(par!=null&&sel.rally&&(sel.rally%2===1)!==par)sel.rally++;
+ const df=sel.sv==='0',ins=sel.sv==='1'||sel.sv==='2';
+ $$('.grp.adv').forEach(e=>e.hidden=!m.adv);
+ $('#gSvc').hidden=!m.adv||!ins;$('#gSf1').hidden=!m.adv||!(sel.sv==='2'||df);$('#gSf2').hidden=!m.adv||!df;$('#gRcv').hidden=!m.adv||df;
+ ['#gAct','#gRes','#gShot'].forEach(x=>$(x).hidden=df);$('#gMiss').hidden=df||sel.how!=='miss';
+ $('#gVh').hidden=df||!(m.adv&&sel.shot==='volley');$('#gHand').hidden=df||!sel.shot||sel.shot==='serve';$('#gRally').hidden=!m.adv||df;$('#gFt').hidden=!m.adv||!!m.singles||df;
+ $('#actChips').innerHTML=actors(m).map(a=>'<button class="chip '+(a.side==='me'?'cMe':'cOpp')+'" data-v="'+a.id+'">'+esc(a.n)+(a.pos&&!/前衛|後衛/.test(a.n)?'<small>'+(a.side==='opp'?'相手・':'')+(a.pos==='front'?'前衛':'後衛')+'</small>':'')+'</button>').join('');
+ const ql=par==null?[1,2,3,4,5,6,8,10]:par?[1,3,5,7,9,11,13]:[2,4,6,8,10,12];
+ $('#rQuick').innerHTML=ql.map(n=>'<button class="q" data-r="'+n+'">'+n+'</button>').join('');
+ $('#rHint').textContent=par==null?'サーブも1回と数える':par?'奇数だけ表示（サーブ側が最後に打った）':'偶数だけ表示（レシーブ側が最後に打った）';
+ $('#rN').textContent=sel.rally||'—';$('#ftMe').textContent=sel.ftm||0;$('#ftOpp').textContent=sel.fto||0;
+ $('#ftMeL').textContent=frontName(m.pl,'自分たちの前衛');$('#ftOppL').textContent=frontName(m.op,'相手の前衛');
+ const w=dWin(r,sel);$('#winTwo').hidden=!!w;$('#winOne').hidden=!w;
+ if(w){const g=$('#wGo');g.textContent='記録する → '+nm(m,w)+' の得点';g.className=w==='me'?'gMe':'gOpp'}
+ $('#hint').textContent=w?'':'③最後に打った人と④結果を選ぶと、どちらの得点か自動で決まります。わからないときは下のボタンで記録できます。';
+ $('#swapS').hidden=$('#swapR').hidden=!!m.singles||!!r.fin;
  const ab=$('#advBtn');ab.setAttribute('aria-pressed',!!m.adv);ab.textContent='上級者モード：'+(m.adv?'オン':'オフ');
- if(m.pl)$('#actChips').innerHTML=m.pl.map((q,i)=>'<button class="chip" data-v="p'+i+'">'+esc(q.n)+'<small>'+(q.pos==='front'?'前衛':'後衛')+'</small></button>').join('')+'<button class="chip" data-v="of">相手の前衛</button><button class="chip" data-v="ob">相手の後衛</button>';
  $$('.chips[data-k] .chip[data-v]').forEach(c=>c.setAttribute('aria-pressed',sel[c.parentNode.dataset.k]===c.dataset.v));
  $('#ptCount').textContent=m.points.length+'ポイント記録ずみ';
  if(r.fin){if(!m.done){m.done=true;persist(m)}$('#input').hidden=true;const d=$('#doneBox');d.hidden=false;
@@ -307,40 +353,51 @@ function renderRec(){
   $('#dUndo').onclick=undo;$('#dAna').onclick=()=>{viewId=m.id;go('ana')}}
 }
 let showSetup=false;
+const pid=(n,t)=>(t||'')+'｜'+n;
+function knownPlayers(){const o={};Object.values(M).sort((a,b)=>a.created-b.created).forEach(m=>[m.pl,m.op].forEach(L=>(L||[]).forEach(q=>{if(q&&q.id)o[q.id]={...q}})));return Object.values(o)}
 function renderSetup(){const last=Object.values(M).filter(x=>x.next).sort((a,b)=>b.created-a.created)[0];
  $('#prevAct').innerHTML=last?'<div class="prev"><b>前の試合で決めた「次の練習でやること」</b><br>'+esc(last.next)+'</div>':'';
- $('#cancelSetup').hidden=!M[curId];const lm=Object.values(M).sort((a,b)=>b.created-a.created)[0];if(lm&&!setupTouched){$('#sMode').value=lm.adv?'1':'0';if(FM[lm.fmMe])$('#sFmMe').value=lm.fmMe;if(FM[lm.fmOpp])$('#sFmOpp').value=lm.fmOpp}if(lm&&lm.pl&&!setupTouched){$('#sP0').value=lm.pl[0].n;$('#sP1').value=lm.pl[1].n;$('#sPos0').value=lm.pl[0].pos;$('#sPos1').value=lm.pl[1].pos;$('#sFs').value=String(lm.fs||0);$('#sRr').value=String(lm.rr||0)}plOpts();fmRow()}
+ $('#cancelSetup').hidden=!M[curId];const lm=Object.values(M).sort((a,b)=>b.created-a.created)[0];
+ if(lm&&!setupTouched){$('#sMode').value=lm.adv?'1':'0';if(FM[lm.fmMe])$('#sFmMe').value=lm.fmMe;if(FM[lm.fmOpp])$('#sFmOpp').value=lm.fmOpp;
+  if(lm.pl&&lm.pl[0]){[0,1].forEach(i=>{const q=lm.pl[i];if(!q)return;$('#sP'+i).value=q.id||q.team!==undefined?(q.id?q.n:''):q.n;$('#sT'+i).value=q.team||'';if(q.pos)$('#sPos'+i).value=q.pos});$('#sFs').value=String(lm.fs||0);$('#sRr').value=String(lm.rr||0)}}
+ const K=knownPlayers();$('#dlN').innerHTML=K.map(x=>'<option value="'+esc(x.n)+'">'+esc(x.team||'')+'</option>').join('');$('#dlT').innerHTML=[...new Set(K.map(x=>x.team).filter(Boolean))].map(t=>'<option value="'+esc(t)+'"></option>').join('');
+ plOpts();fmRow()}
 let setupTouched=false;$('#sMode').onchange=()=>{setupTouched=true;fmRow()};$('#sKind').onchange=()=>fmRow();
-const fmRow=()=>{$('#sFmRow').hidden=!($('#sMode').value==='1'&&$('#sKind').value==='d');$('#sPlRow').hidden=$('#sKind').value!=='d'};
-const plOpts=()=>{['#sFs','#sRr'].forEach(id=>{const o=$(id).options;o[0].textContent=$('#sP0').value.trim()||'選手1';o[1].textContent=$('#sP1').value.trim()||'選手2'})};$('#sP0').oninput=plOpts;$('#sP1').oninput=plOpts;
-$('#setup').addEventListener('submit',e=>{e.preventDefault();const id='m'+Date.now().toString(36);
- M[id]={id,created:Date.now(),date:today(),me:$('#sMe').value.trim()||'自分たち',opp:$('#sOpp').value.trim()||'相手',fmt:parseInt($('#sFmt').value),nf:$('#sFmt').value==='1n',singles:$('#sKind').value==='s',first:$('#sFirst').value,evt:$('#sEvt').value.trim(),goal:$('#sGoal').value.trim(),adv:$('#sMode').value==='1',fmMe:$('#sMode').value==='1'&&$('#sKind').value==='d'?$('#sFmMe').value:null,fmOpp:$('#sMode').value==='1'&&$('#sKind').value==='d'?$('#sFmOpp').value:null,next:'',points:[],done:false};
- if($('#sKind').value==='d'){const n0=$('#sP0').value.trim(),n1=$('#sP1').value.trim();M[id].pl=[{n:n0||'選手1',pos:$('#sPos0').value},{n:n1||'選手2',pos:$('#sPos1').value}];M[id].fs=+$('#sFs').value;M[id].rr=+$('#sRr').value;if(M[id].me==='自分たち'&&n0&&n1)M[id].me=n0+'・'+n1}
+const fmRow=()=>{const d=$('#sKind').value==='d';$('#sFmRow').hidden=!($('#sMode').value==='1'&&d);$$('#setup .dbl').forEach(e=>e.hidden=!d)};
+const plOpts=()=>{[['#sFs','#sRr','#sP','選手'],['#sOfs','#sOrr','#sO','相手選手']].forEach(([a,b,P,d])=>[a,b].forEach(id=>{const o=$(id).options;o[0].textContent=$(P+'0').value.trim()||d+'1';o[1].textContent=$(P+'1').value.trim()||d+'2'}))};
+const autoP=(ni,ti,pi)=>{const n=$(ni).value.trim();if(!n||$(ti).value.trim())return;const k=knownPlayers().filter(x=>x.n===n);if(k.length===1){$(ti).value=k[0].team||'';if(k[0].pos)$(pi).value=k[0].pos}};
+[['#sP0','#sT0','#sPos0'],['#sP1','#sT1','#sPos1'],['#sO0','#sOT0','#sOPos0'],['#sO1','#sOT1','#sOPos1']].forEach(([a,b,c])=>{$(a).addEventListener('input',plOpts);$(a).addEventListener('change',()=>{setupTouched=true;autoP(a,b,c);plOpts()})});
+[['#sT0','#sT1'],['#sOT0','#sOT1']].forEach(([a,b])=>$(a).addEventListener('change',()=>{if(!$(b).value.trim())$(b).value=$(a).value}));
+$('#setup').addEventListener('submit',e=>{e.preventDefault();const id='m'+Date.now().toString(36),dbl=$('#sKind').value==='d',adv=$('#sMode').value==='1';
+ const mk=(i,P,T,Q,dn)=>{const n=$(P+i).value.trim(),t=$(T+i).value.trim();return{id:n?pid(n,t):null,n:n||dn,team:t,pos:dbl?$(Q+i).value:null}};
+ const q0=$('#sOPos0').value,q1=$('#sOPos1').value,od=(ps,k)=>(ps==='front'?'相手前衛':'相手後衛')+(q0===q1?k:'');
+ const pl=dbl?[mk(0,'#sP','#sT','#sPos','選手1'),mk(1,'#sP','#sT','#sPos','選手2')]:[mk(0,'#sP','#sT','#sPos','自分')];
+ const op=dbl?[mk(0,'#sO','#sOT','#sOPos',od(q0,'1')),mk(1,'#sO','#sOT','#sOPos',od(q1,'2'))]:[mk(0,'#sO','#sOT','#sOPos','相手')];
+ M[id]={id,created:Date.now(),date:today(),me:pl.map(q=>q.n).join('・'),opp:op.map(q=>q.n).join('・'),fmt:parseInt($('#sFmt').value),nf:$('#sFmt').value==='1n',singles:!dbl,first:$('#sFirst').value,evt:$('#sEvt').value.trim(),goal:$('#sGoal').value.trim(),adv,fmMe:adv&&dbl?$('#sFmMe').value:null,fmOpp:adv&&dbl?$('#sFmOpp').value:null,
+  pl,op,fs:dbl?+$('#sFs').value:0,rr:dbl?+$('#sRr').value:0,ofs:dbl?+$('#sOfs').value:0,orr:dbl?+$('#sOrr').value:0,next:'',points:[],done:false};
+ ['#sO0','#sO1','#sOT0','#sOT1'].forEach(x=>$(x).value='');
  curId=id;showSetup=false;sel={};$('#sGoal').value='';persist(M[id]);render()});
 $('#cancelSetup').onclick=()=>{showSetup=false;render()};
 $('#newBtn').onclick=()=>{showSetup=true;render()};
 $$('.chips[data-k]').forEach(g=>g.addEventListener('click',e=>{const c=e.target.closest('.chip[data-v]');if(!c)return;const k=g.dataset.k;sel[k]=sel[k]===c.dataset.v?null:c.dataset.v;renderRec()}));
-function add(w,extra){const m=M[curId];if(!m)return;const r=replay(m);if(r.fin)return;
- const p={w,srv:r.server,sv:r.server==='me'&&sel.sv?+sel.sv:null,how:sel.how||null,who:m.singles?null:(sel.who||null),shot:sel.shot||null,miss:sel.how==='miss'?(sel.miss||null):null,hand:sel.shot&&sel.shot!=='serve'?(sel.hand||null):null,t:Date.now()};
- if(m.adv)Object.assign(p,{svc:r.server==='me'?(sel.svc||null):null,rcv:r.server==='opp'?(sel.rcv||null):null,rally:sel.rally||null,vh:sel.shot==='volley'?(sel.vh||null):null});
- Object.assign(p,roles(m,r));if(m.pl&&!m.singles&&sel.act){if(sel.act[0]==='p'){p.pa=+sel.act[1];p.who=m.pl[p.pa].pos}else{p.pa=null;p.who=sel.act==='of'?'front':'back'}}
- Object.assign(p,extra);m.points.push(p);sel={};persist(m);renderRec()}
+function add(wf){const m=M[curId];if(!m)return;const r=replay(m);if(r.fin)return;ensureOp(m);const p=makePoint(m,r,sel,wf);if(!p)return;m.points.push(p);sel={};persist(m);renderRec()}
 function keepSel(){sel={}}
-$('#wMe').onclick=()=>add('me');$('#wOpp').onclick=()=>add('opp');
-$$('.dfBtn').forEach(b=>b.onclick=()=>{const m=M[curId];if(!m)return;const s=replay(m).server;if(s)add(oth(s),{sv:0,how:'miss',shot:'serve',miss:null})});
+$('#wMe').onclick=()=>add('me');$('#wOpp').onclick=()=>add('opp');$('#wGo').onclick=()=>add(null);
 function undo(){const m=M[curId];if(!m||!m.points.length)return;m.points.pop();m.done=false;persist(m);renderRec()}
 $('#undo').onclick=undo;
-$('#rPlus').onclick=()=>{sel.rally=Math.min(99,(sel.rally||0)+1);renderRec()};
-$('#rMinus').onclick=()=>{sel.rally=sel.rally>1?sel.rally-1:null;renderRec()};
-$$('.rally button[data-r]').forEach(b=>b.onclick=()=>{sel.rally=+b.dataset.r;renderRec()});
-$('#swapBtn').onclick=()=>{const m=M[curId];if(!m)return;const r=replay(m);if(r.server==='me')m.fs=1-(m.fs||0);else m.rr=1-(m.rr||0);persist(m);renderRec()};
+const stepR=d=>{const m=M[curId];if(!m)return;const par=parity(replay(m),sel);if(par==null){sel.rally=d>0?Math.min(99,(sel.rally||0)+1):(sel.rally>1?sel.rally-1:null)}else{sel.rally=d>0?(sel.rally?sel.rally+2:(par?1:2)):(sel.rally>2?sel.rally-2:null)}renderRec()};
+$('#rPlus').onclick=()=>stepR(1);$('#rMinus').onclick=()=>stepR(-1);
+$('#rQuick').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;sel.rally=+b.dataset.r;renderRec()});
+$('#gFt').addEventListener('click',e=>{const b=e.target.closest('button[data-ft]');if(!b)return;const k=b.dataset.ft==='me'?'ftm':'fto';sel[k]=Math.max(0,(sel[k]||0)+(+b.dataset.d));renderRec()});
+$('#swapS').onclick=()=>{const m=M[curId];if(!m)return;const r=replay(m);if(r.server==='me')m.fs=1-(m.fs||0);else m.ofs=1-(m.ofs||0);persist(m);renderRec()};
+$('#swapR').onclick=()=>{const m=M[curId];if(!m)return;const r=replay(m);if(r.server==='me')m.orr=1-(m.orr||0);else m.rr=1-(m.rr||0);persist(m);renderRec()};
 $('#advBtn').onclick=()=>{const m=M[curId];if(!m)return;m.adv=!m.adv;persist(m);renderRec()};
 
 /* ---- ふりかえり（分析） ---- */
 const pct=(a,b)=>b?Math.round(a/b*100):null;
 const bar=(l,v,max,col,unit)=>'<div class="bar"><span>'+l+'</span><span class="t"><i style="width:'+(max?Math.round(v/max*100):0)+'%;background:'+col+'"></i></span><em>'+v+(unit||'')+'</em></div>';
 const SHOT={serve:'サーブ',receive:'レシーブ',stroke:'ストローク',volley:'ボレー',smash:'スマッシュ',lob:'ロブ',midlob:'中ロブ'};
-const FM={gankou:'雁行陣',dback:'ダブル後衛',dfront:'ダブル前衛'},SVC={center:'センター',body:'ボディ',wide:'ワイド'},RCV={bf:'後衛フォア',bb:'後衛バック',ff:'前衛フォア',fb:'前衛バック',atk:'前衛アタック',lob:'前衛越えロブ',tb:'後衛側ツイスト',tc:'センターツイスト',tf:'前衛側ツイスト'},RCV0={cross:'クロス',center:'センター',straight:'ストレート',short:'ショート'},RCVA={...RCV,...RCV0},MISS={net:'ネット',left:'左サイドアウト',long:'バックアウト',right:'右サイドアウト',other:'その他',out:'アウト'},RB=[[1,3,'1〜3本'],[4,6,'4〜6本'],[7,9,'7〜9本'],[10,999,'10本以上']];
+const FM={gankou:'雁行陣',dback:'ダブル後衛',dfront:'ダブル前衛'},SVC={center:'センター',body:'ボディ',wide:'ワイド'},RCV={bf:'後衛フォア',bb:'後衛バック',ff:'前衛フォア',fb:'前衛バック',atk:'前衛アタック',lob:'前衛越えロブ',clob:'センターロブ',tb:'後衛側ツイスト',tc:'センターツイスト',tf:'前衛側ツイスト'},RCV0={cross:'クロス',center:'センター',straight:'ストレート',short:'ショート'},RCVA={...RCV,...RCV0},SF={net:'ネット',long:'ロング',side:'サイドアウト',center:'センター側アウト',foot:'フットフォルト',other:'その他'},MISS={net:'ネット',left:'左サイドアウト',long:'バックアウト',right:'右サイドアウト',other:'その他',out:'アウト'},RB=[[1,3,'1〜3本'],[4,6,'4〜6本'],[7,9,'7〜9本'],[10,999,'10本以上']];
 function handTable(dec,mis){const all=dec.concat(mis),rows=[];
  for(const s in SHOT){if(s==='serve')continue;rows.push([SHOT[s],p=>p.shot===s]);if(s==='volley')[['low','└ ローボレー'],['mid','└ ボレー（ふつう）'],['high','└ ハイボレー']].forEach(([v,l])=>{if(all.some(p=>p.shot==='volley'&&p.vh===v))rows.push([l,p=>p.shot==='volley'&&p.vh===v])})}
  const c=(arr,f,hd)=>arr.filter(p=>f(p)&&p.hand===hd).length;
@@ -373,8 +430,8 @@ function stats(ms){const P=ms.flatMap(m=>m.points.map(p=>m.fmMe?{...p,fmMe:m.fmM
  const wm2=(k,v)=>[mine.filter(p=>p[k]===v).length,S.myMiss.filter(p=>p[k]===v).length];
  S.hand={fh:wm2('hand','fh'),bh:wm2('hand','bh')};S.vh={low:wm2('vh','low'),mid:wm2('vh','mid'),high:wm2('vh','high')};
  const gs=ms.flatMap(m=>replay(m).games).filter(g=>g.deuce);S.deuce=[gs.filter(g=>g.w==='me').length,gs.length];
- S.ind={};ms.forEach(m=>{if(!m.pl||m.singles)return;const g=i=>{const k=m.pl[i].n;return S.ind[k]||(S.ind[k]={n:k,pos:m.pl[i].pos,sv:[],rc:[],dec:[],mis:[]})};
-  m.points.forEach(p=>{if(p.ps!=null)g(p.ps).sv.push(p);if(p.pr!=null)g(p.pr).rc.push(p);
+ S.ind={};ms.forEach(m=>{if(!m.pl)return;const g=i=>{const q=m.pl[i],k=q.id||(q.team===undefined?'name:'+q.n:m.id+':'+i);return S.ind[k]||(S.ind[k]={n:q.n,team:q.team||'',pos:q.pos,sv:[],rc:[],dec:[],mis:[],ft:0,lure:0})};const fi=m.pl.filter(q=>q.pos==='front').length===1?m.pl.findIndex(q=>q.pos==='front'):-1;
+  m.points.forEach(p=>{if(fi>=0){if(p.ftm)g(fi).ft+=p.ftm;if(p.w==='me'&&p.lure)g(fi).lure++}if(p.ps!=null)g(p.ps).sv.push(p);if(p.pr!=null)g(p.pr).rc.push(p);
    if(p.pa!=null&&m.pl[p.pa]){if(p.w==='me'&&p.how==='nice')g(p.pa).dec.push(p);if(p.w==='opp'&&p.how==='miss')g(p.pa).mis.push(p)}
    else if(p.sv===0&&p.srv==='me'&&p.ps!=null)g(p.ps).mis.push(p)})});
  return S}
@@ -474,19 +531,27 @@ function tips(S,one,deep=true){const t=[],T=(p,k,x)=>t.push({p,k,x}),P=S.P,ms=S.
   if(prev.length>=2){const ks=[one,prev[0],prev[1]].map(m=>new Set(tips(stats([m]),m,false).map(x=>x.k).filter(Boolean)));const rp=[...ks[0]].filter(k=>ks[1].has(k)&&ks[2].has(k));
    if(rp.length){const lb=t.find(x=>x.k===rp[0]);T(4,'','同じ課題が3試合続けて出ています（'+(lb?lb.x.split('。')[0]:'')+'）。練習メニューを見直そう。')}}}
  return t.sort((a,b)=>b.p-a.p)}
+function ph(x){return esc(x.n)+' <small class="muted">'+[x.team,x.pos?(x.pos==='front'?'前衛':'後衛'):'シングルス'].filter(Boolean).map(esc).join('・')+'</small>'}
+const lab=(L,d)=>L?L.map(q=>q.n+(q.team?'（'+q.team+'）':'')).join('・'):d;
+function mirror(m){const sw=p=>{const q={...p,w:oth(p.w),srv:oth(p.srv),ps:p.ops,pr:p.opr,ops:p.ps,opr:p.pr,pa:p.oa??null,oa:p.pa??null,ftm:p.fto,fto:p.ftm};if(p.actor)q.actor=(p.actor[0]==='p'?'o':'p')+p.actor.slice(1);if(p.fmMe||p.fmOpp){q.fmMe=p.fmOpp;q.fmOpp=p.fmMe}return q};
+ return{...m,me:m.opp,opp:m.me,first:oth(m.first),pl:m.op,op:m.pl,fs:m.ofs,ofs:m.fs,rr:m.orr,orr:m.rr,fmMe:m.fmOpp,fmOpp:m.fmMe,goal:'',points:m.points.map(sw)}}
+let side='me';
 function renderAna(){const all=Object.values(M).sort((a,b)=>b.created-a.created);const v=$('#v-ana');
  if(!all.length&&!SAMPLE){v.innerHTML='<h2>ふりかえり</h2><p>まだ試合の記録がありません。「記録する」から試合をはじめましょう。</p><button id="smp">見本の試合を見てみる</button>';$('#smp').onclick=()=>{SAMPLE=makeSample();viewId='sample';renderAna()};return}
  const opts=(SAMPLE?[SAMPLE]:[]).concat(all);
  if(viewId!=='all'&&!opts.some(m=>m.id===viewId))viewId='all';
- const ms=viewId==='all'?all:opts.filter(m=>m.id===viewId),S=stats(ms),one=viewId!=='all'?ms[0]:null,mx=Math.max(1,...Object.values(S.shotWin),...Object.values(S.shotMiss));
+ const ms0=viewId==='all'?all:opts.filter(m=>m.id===viewId),ms=side==='opp'?ms0.map(mirror):ms0,S=stats(ms),one=viewId!=='all'?ms[0]:null,mx=Math.max(1,...Object.values(S.shotWin),...Object.values(S.shotMiss));
  const f=x=>x==null?'—':x+'%';
  let h='<h2>ふりかえり（Check）</h2><div class="pick"><select id="pk"><option value="all">全部の試合（'+all.length+'試合）</option>'+opts.map(m=>{const r=replay(m);return'<option value="'+esc(m.id)+'"'+(m.id===viewId?' selected':'')+'>'+(m.id==='sample'?'【見本】':'')+esc(m.date)+' '+esc(m.me)+' vs '+esc(m.opp)+'（'+r.g.me+'-'+r.g.opp+'）</option>'}).join('')+'</select><button id="csv">CSVで保存</button></div>';
+ h+='<div class="seg"><button data-side="me" aria-pressed="'+(side==='me')+'">自分たち</button><button data-side="opp" aria-pressed="'+(side==='opp')+'">相手</button></div>'+(side==='opp'?'<p class="muted" style="margin-top:0">相手側から見た成績です。下の「自分たち」は相手のことを指します。</p>':'');
  if(one&&one.id==='sample')h+='<p><span class="sample">見本データです</span> 実際の試合ではありません。</p>';
  if(one&&one.goal)h+='<p><b>今日の目標（Plan）：</b>'+esc(one.goal)+'</p>';
  h+='<div class="kpis"><div class="kpi"><b>'+f(S.first)+'</b><span>1本目のサーブが入った</span></div><div class="kpi"><b>'+S.df+'本</b><span>ダブルフォルト</span></div><div class="kpi"><b>'+f(S.srvWin)+'</b><span>自分たちのサーブで得点</span></div><div class="kpi"><b>'+f(S.rcvWin)+'</b><span>相手のサーブで得点（レシーブ）</span></div><div class="kpi"><b>'+S.deuce[0]+' / '+S.deuce[1]+'</b><span>デュースになったゲームで勝った数</span></div></div>';
- const t=tips(S,one);if(t.length){const tp=t.slice(0,5),rs=t.slice(5);h+='<div class="tips"><h3>ここがポイント</h3><ul>'+tp.map(x=>'<li>'+esc(x.x)+'</li>').join('')+'</ul>'+(rs.length?'<details><summary>ほかのコメント（'+rs.length+'件）</summary><ul>'+rs.map(x=>'<li>'+esc(x.x)+'</li>').join('')+'</ul></details>':'')+'</div>'}
+ const t=tips(S,side==='opp'?null:one);if(t.length){const tp=t.slice(0,5),rs=t.slice(5);h+='<div class="tips"><h3>ここがポイント</h3><ul>'+tp.map(x=>'<li>'+esc(x.x)+'</li>').join('')+'</ul>'+(rs.length?'<details><summary>ほかのコメント（'+rs.length+'件）</summary><ul>'+rs.map(x=>'<li>'+esc(x.x)+'</li>').join('')+'</ul></details>':'')+'</div>'}
  const sqRow=(lab,q,v)=>{const g=grade(q,v);return'<div class="sq"><div class="sqh"><b>'+lab+'</b><span class="gd">'+g[0]+' '+g[1]+'</span></div><div class="mk">'+[[q.n+'本','入った本数'],[f(q.win),'得点率'],[f(q.rae),'相手レシーブのエース率']].map(a=>'<div><b>'+a[0]+'</b><span>'+a[1]+'</span></div>').join('')+'</div></div>'};
- h+='<div class="box" style="margin-bottom:18px"><h3>サーブの質（自分たちのサーブ）</h3>'+sqRow('ファーストサーブ',S.sq1,1)+sqRow('セカンドサーブ',S.sq2,2)+'<p class="muted" style="margin:10px 0 0">評価の基準：ファーストは得点率60%以上・相手レシーブのエース率10%以下で◎、50%以上・20%以下で○。セカンドは50%以上・15%以下で◎、40%以上・25%以下で○。それ以外は△。入った本数が5本未満は評価しません。相手レシーブのエース率は「レシーブで相手に決められた本数 ÷ 入った本数」です。</p></div>';
+ const svx=v=>{const a=S.P.filter(p=>p.srv==='me'&&p.sv===v&&SVC[p.svc]),fk=v===1?'sf1':'sf2',fl={};S.P.forEach(p=>{if(p.srv==='me'&&SF[p[fk]])fl[p[fk]]=(fl[p[fk]]||0)+1});const fe=Object.entries(fl).sort((x,y)=>y[1]-x[1]);
+  if(!a.length&&!fe.length)return'';return'<p class="il"><b>入ったコース（本数・得点率）</b>'+(a.length?Object.keys(SVC).map(k=>{const b=a.filter(p=>p.svc===k);return b.length?SVC[k]+' '+b.length+'本（'+pct(b.filter(p=>p.w==='me').length,b.length)+'%）':''}).filter(Boolean).join('・'):'記録なし')+'</p><p class="il"><b>'+(v===1?'1本目のミスの種類':'2本目のミスの種類（ダブルフォルト）')+'</b>'+(fe.length?fe.map(([k,n])=>SF[k]+' '+n+'本').join('・'):'記録なし')+'</p>'};
+ h+='<div class="box" style="margin-bottom:18px"><h3>サーブの質（自分たちのサーブ）</h3>'+sqRow('ファーストサーブ',S.sq1,1)+svx(1)+sqRow('セカンドサーブ',S.sq2,2)+svx(2)+'<p class="muted" style="margin:10px 0 0">評価の基準：ファーストは得点率60%以上・相手レシーブのエース率10%以下で◎、50%以上・20%以下で○。セカンドは50%以上・15%以下で◎、40%以上・25%以下で○。それ以外は△。入った本数が5本未満は評価しません。相手レシーブのエース率は「レシーブで相手に決められた本数 ÷ 入った本数」です。</p></div>';
  const wm=Math.max(1,S.won.length,S.lost.length);
  h+='<div class="cards"><div class="box"><h3>どうやって点を取った？（'+S.won.length+'点）</h3>'+bar('ナイスショット',S.niceMe,wm,'var(--clay)')+bar('相手のミス',S.oppMiss,wm,'var(--clay)')+'<h3 style="margin-top:12px">どうやって点を取られた？（'+S.lost.length+'点）</h3>'+bar('決められた',S.niceOpp,wm,'var(--opp)')+bar('自分たちのミス',S.myMiss.length,wm,'var(--opp)')+'</div>';
  if(!ms.every(m=>m.singles)){const pm=Math.max(1,...S.who.front,...S.who.back);h+='<div class="box"><h3>前衛・後衛べつ</h3>'+bar('前衛 決めた',S.who.front[0],pm,'var(--clay)')+bar('前衛 ミス',S.who.front[1],pm,'var(--opp)')+bar('後衛 決めた',S.who.back[0],pm,'var(--clay)')+bar('後衛 ミス',S.who.back[1],pm,'var(--opp)')+'<p class="muted">ミスの種類：ネット '+S.net+'本／アウト '+S.out+'本</p></div>'}
@@ -497,7 +562,7 @@ function renderAna(){const all=Object.values(M).sort((a,b)=>b.created-a.created)
   const cr=(arr,map,key)=>Object.keys(map).map(k=>{const a=arr.filter(p=>p[key]===k);return a.length?map[k]+' '+pct(a.filter(p=>p.w==='me').length,a.length)+'%（'+a.length+'本）':''}).filter(Boolean).join('・');
   h+='<h2 style="margin-top:8px">個人の成績</h2><p class="muted">サーブ・レシーブは打った人、「決めた」「ミス」は③で選んだ人で数えています。</p><div class="cards">'+IND.map(x=>{
    const k=x.sv.filter(p=>p.sv!=null),f1=pct(k.filter(p=>p.sv===1).length,k.length),df=x.sv.filter(p=>p.sv===0).length,sw=pct(x.sv.filter(p=>p.w==='me').length,x.sv.length),rw=pct(x.rc.filter(p=>p.w==='me').length,x.rc.length);
-   let s='<div class="box"><h3>'+esc(x.n)+' <small class="muted">'+(x.pos==='front'?'前衛':'後衛')+'</small></h3><div class="mk">'+[[f(f1),'1本目サーブが入った'],[df+'本','ダブルフォルト'],[f(sw),'サーブ時の得点率'],[f(rw),'レシーブ時の得点率'],[x.dec.length+'本','決めた'],[x.mis.length+'本','ミス']].map(a=>'<div><b>'+a[0]+'</b><span>'+a[1]+'</span></div>').join('')+'</div>'+
+   let s='<div class="box"><h3>'+ph(x)+'</h3><div class="mk">'+[[f(f1),'1本目サーブが入った'],[df+'本','ダブルフォルト'],[f(sw),'サーブ時の得点率'],[f(rw),'レシーブ時の得点率'],[x.dec.length+'本','決めた'],[x.mis.length+'本','ミス']].map(a=>'<div><b>'+a[0]+'</b><span>'+a[1]+'</span></div>').join('')+'</div>'+
     '<p class="il"><b>サーブの質</b>'+[1,2].map(v=>{const q=sqOf(x.sv,v),g=grade(q,v);return(v===1?'ファースト':'セカンド')+'：'+g[0]+g[1]+'（得点率'+f(q.win)+'・相手レシーブのエース率'+f(q.rae)+'・'+q.n+'本）'}).join('<br>')+'</p><p class="il"><b>決めた打ち方</b>'+top(x.dec,SHOT,'shot')+'</p><p class="il"><b>ミスした打ち方</b>'+top(x.mis,SHOT,'shot')+'</p><p class="il"><b>ミスの種類</b>'+top(x.mis,MISS,'miss')+'</p>';
    if(x.dec.concat(x.mis).some(p=>p.hand))s+='<p class="il"><b>打ち方 × フォア・バック</b></p>'+handTable(x.dec,x.mis);
    return s+'</div>'}).join('')+'</div>'}
@@ -507,7 +572,9 @@ function renderAna(){const all=Object.values(M).sort((a,b)=>b.created-a.created)
   if(one)h+=FM[one.fmMe]?'<div class="box"><h3>基本陣形</h3><p>自分たち：<b>'+FM[one.fmMe]+'</b><br>相手：<b>'+(FM[one.fmOpp]||'—')+'</b></p><p class="muted">陣形ごとの得点率は「全部の試合」で比べられます。</p></div>':'';else h+='<div class="box"><h3>基本陣形べつ 得点率</h3><p class="muted">自分たちの陣形</p>'+Object.keys(FM).map(k=>rb(FM[k],S.fmMe[k],'var(--clay)')).join('')+'<p class="muted">相手の陣形</p>'+Object.keys(FM).map(k=>rb(FM[k],S.fmOpp[k],'var(--opp)')).join('')+'</div>';
   h+='<div class="box"><h3>ラリーの長さ</h3><div class="mk" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:10px"><div><b>'+f(pct(...S.rShort))+'</b><span>ラリー2本以下で終わった割合（'+S.rShort[0]+' / '+S.rShort[1]+'ポイント）</span></div><div><b>'+(S.rAvg==null?'—':S.rAvg+'本')+'</b><span>3本以上続いたときの平均ラリー数（'+S.r3n+'ポイント）</span></div></div><p class="muted" style="margin:0 0 4px">長さべつの得点率</p>'+RB.map((b,i)=>rb(b[2],S.rally[i],'var(--clay)')).join('')+'</div>';
   h+='<div class="box"><h3>サーブのコース（自分たちのサーブ）</h3>'+Object.keys(SVC).map(k=>rb(SVC[k],S.svc[k],'var(--clay)')).join('')+'<h3 style="margin-top:12px">レシーブのコース（相手のサーブ）</h3>'+Object.keys(RCVA).filter(k=>RCV[k]||S.rcv[k][1]).map(k=>rb(RCVA[k],S.rcv[k],'var(--clay)')).join('')+'</div>';
-  const mm=Math.max(1,...Object.values(S.missK));
+  const fv=p=>p.who==='front'&&p.pa!==null&&(p.shot==='volley'||p.shot==='smash'),ftT=S.P.reduce((a,p)=>a+(p.ftm||0),0),ftD=S.won.filter(p=>p.how==='nice'&&fv(p)).length,ftM=S.myMiss.filter(fv).length,lu=S.P.filter(p=>p.w==='me'&&p.lure).length;
+  if(!ms.every(m=>m.singles))h+='<div class="box"><h3>前衛の働き（ボレー・スマッシュ）</h3><div class="mk">'+[[ftT+'回','触った回数'],[ftD+'本','決めた'],[ftT?pct(ftD,ftT)+'%':'—','決定率'],[ftM+'本','ミス'],[lu+'本','動きで誘ったミス']].map(a=>'<div><b>'+a[0]+'</b><span>'+a[1]+'</span></div>').join('')+'</div><p class="muted" style="margin:8px 0 0">決定率＝決めた本数 ÷ ボレー・スマッシュで触った回数</p></div>';
+ const mm=Math.max(1,...Object.values(S.missK));
   h+='<div class="box"><h3>ミスの種類（自分たち）</h3>'+Object.keys(MISS).filter(k=>k!=='out'||S.missK.out).map(k=>bar(MISS[k],S.missK[k],mm,'var(--opp)')).join('')+'</div>';
   h+='<div class="box"><h3>フォア・バック</h3>'+cm(S.hand,{fh:'フォア',bh:'バック'})+'<h3 style="margin-top:12px">ボレーの高さ</h3>'+cm(S.vh,{low:'ローボレー',mid:'ボレー',high:'ハイボレー'})+'</div></div>';
   const I2=Object.values(S.ind);if(I2.length){
@@ -516,32 +583,35 @@ function renderAna(){const all=Object.values(M).sort((a,b)=>b.created-a.created)
    const cw=(arr,map,key)=>{const r=Object.keys(map).map(k=>{const a=arr.filter(p=>p[key]===k);return a.length?rb(map[k],[a.filter(p=>p.w==='me').length,a.length],'var(--clay)'):''}).join('');return r||'<p class="muted" style="margin:0">記録なし</p>'};
    const sub=t=>'<p class="muted" style="margin:12px 0 4px">'+t+'</p>';
    h+='<h2 style="margin-top:8px">個人の詳細分析</h2><div class="cards">'+I2.map(x=>{const mk=Math.max(1,...Object.keys(MISS).map(k=>x.mis.filter(p=>p.miss===k).length));
-    let s='<div class="box"><h3>'+esc(x.n)+' <small class="muted">'+(x.pos==='front'?'前衛':'後衛')+'</small></h3>';
+    let s='<div class="box"><h3>'+ph(x)+'</h3>';
     s+=sub('ラリー2本以下で終わった割合').replace('margin:12px','margin:0')+rb('自分のサーブ時',sh(x.sv),'var(--clay)')+rb('自分のレシーブ時',sh(x.rc),'var(--clay)');
     s+=sub('サーブのコース（得点率）')+cw(x.sv,SVC,'svc')+sub('レシーブのコース（得点率）')+cw(x.rc,RCVA,'rcv');
     s+=sub('ミスの種類')+Object.keys(MISS).filter(k=>k!=='out'||x.mis.some(p=>p.miss==='out')).map(k=>bar(MISS[k],x.mis.filter(p=>p.miss===k).length,mk,'var(--opp)')).join('');
     s+=sub('ボレーの高さ')+cm(dm(x,'vh',['low','mid','high']),{low:'ローボレー',mid:'ボレー',high:'ハイボレー'});
+    if(x.ft||x.lure){const d=x.dec.filter(p=>p.shot==='volley'||p.shot==='smash').length;s+=sub('前衛の働き（ボレー・スマッシュ）')+'<div class="mk">'+[[x.ft+'回','触った回数'],[d+'本','決めた'],[x.ft?pct(d,x.ft)+'%':'—','決定率'],[x.lure+'本','動きで誘ったミス']].map(a=>'<div><b>'+a[0]+'</b><span>'+a[1]+'</span></div>').join('')+'</div>'}
     return s+'</div>'}).join('')+'</div>'}}
  if(one){const r=replay(one);h+='<div class="box flow" style="margin-bottom:18px"><h3>試合の流れ</h3><p class="muted">● '+esc(one.me)+'の得点　● '+esc(one.opp)+'の得点</p>'+r.games.map((g,i)=>'<div class="g"><span>'+(g.final?'ファイナル':'第'+(i+1)+'ゲーム')+'</span><span class="dots">'+g.pts.map(p=>'<i style="background:var(--'+(p.w==='me'?'clay':'opp')+')"></i>').join('')+'</span><b>'+g.me+'-'+g.opp+' '+esc(nm(one,g.w))+'</b></div>').join('')+'</div>';
-  if(one.id!=='sample')h+='<div class="box"><h3>次の練習でやること（Act）</h3><p class="muted">ふりかえりから、次にやることを1つ決めよう。次の試合をはじめるときに表示されます。</p><textarea class="act" id="act" rows="3" placeholder="例：2本目のサーブを毎日20本練習する">'+esc(one.next)+'</textarea></div>'}
+  if(one.id!=='sample'&&side==='me')h+='<div class="box"><h3>次の練習でやること（Act）</h3><p class="muted">ふりかえりから、次にやることを1つ決めよう。次の試合をはじめるときに表示されます。</p><textarea class="act" id="act" rows="3" placeholder="例：2本目のサーブを毎日20本練習する">'+esc(one.next)+'</textarea></div>'}
  v.innerHTML=h;
- $('#pk').onchange=e=>{viewId=e.target.value;renderAna()};$('#csv').onclick=()=>exportCsv(ms);
+ $$('.seg button').forEach(b=>b.onclick=()=>{side=b.dataset.side;renderAna()});$('#pk').onchange=e=>{viewId=e.target.value;renderAna()};$('#csv').onclick=()=>exportCsv(ms);
  const a=$('#act');if(a){let tm;a.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{one.next=a.value.trim();persist(one)},600)}}
 }
 async function exportCsv(ms){const L={nice:'ナイスショット',miss:'ミス',front:'前衛',back:'後衛',net:'ネット',out:'アウト',left:'左サイドアウト',long:'バックアウト',right:'右サイドアウト',other:'その他',fh:'フォア',bh:'バック',low:'ローボレー',mid:'ボレー',high:'ハイボレー'};
- const rows=[['日付','大会','自分たち','相手','ゲーム','得点した側','サーブ側','サーブ','決まり方','打った人','打ち方','ミスの種類','自分たちの陣形','相手の陣形','ラリー数','サーブのコース','レシーブのコース','フォア/バック','ボレーの高さ','サーブした人','レシーブした人','打った人']];
+ const rows=[['日付','大会','自分たち（所属）','相手（所属）','ゲーム','得点した側','サーブ側','サーブ','決まり方','打った人','打ち方','ミスの種類','自分たちの陣形','相手の陣形','ラリー数','サーブのコース','レシーブのコース','フォア/バック','ボレーの高さ','サーブした人','レシーブした人','打った人','最後に打った人','前衛の動きで誘ったミス','1本目のミス','2本目のミス','前衛タッチ（自分たち）','前衛タッチ（相手）']];
  ms.forEach(m=>{let gi=0,c={me:0,opp:0};const r=replay(m);r.games.forEach((g,i)=>g.pts.forEach(p=>rows.push(row(m,p,i+1))));const done=r.games.reduce((a,g)=>a+g.pts.length,0);m.points.slice(done).forEach(p=>rows.push(row(m,p,r.games.length+1)))});
- function row(m,p,g){return[m.date,m.evt||'',m.me,m.opp,g,nm(m,p.w),nm(m,p.srv),p.sv===0?'ダブルフォルト':p.sv?p.sv+'本目':'',L[p.how]||'',L[p.who]||'',SHOT[p.shot]||'',L[p.miss]||'',FM[p.fmMe]||'',FM[p.fmOpp]||'',p.rally||'',SVC[p.svc]||'',RCVA[p.rcv]||'',L[p.hand]||'',L[p.vh]||'',m.pl&&p.ps!=null&&m.pl[p.ps]?m.pl[p.ps].n:'',m.pl&&p.pr!=null&&m.pl[p.pr]?m.pl[p.pr].n:'',m.pl&&p.pa!=null&&m.pl[p.pa]?m.pl[p.pa].n:'']}
+ function row(m,p,g){return[m.date,m.evt||'',lab(m.pl,m.me),lab(m.op,m.opp),g,nm(m,p.w),nm(m,p.srv),p.sv===0?'ダブルフォルト':p.sv?p.sv+'本目':'',L[p.how]||'',L[p.who]||'',SHOT[p.shot]||'',L[p.miss]||'',FM[p.fmMe]||'',FM[p.fmOpp]||'',p.rally||'',SVC[p.svc]||'',RCVA[p.rcv]||'',L[p.hand]||'',L[p.vh]||'',m.pl&&p.ps!=null&&m.pl[p.ps]?m.pl[p.ps].n:'',m.pl&&p.pr!=null&&m.pl[p.pr]?m.pl[p.pr].n:'',m.pl&&p.pa!=null&&m.pl[p.pa]?m.pl[p.pa].n:'',actorName(m,p.actor),p.lure?'○':'',SF[p.sf1]||'',SF[p.sf2]||'',p.ftm??'',p.fto??'']}
  const csv='﻿'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n');
  dl('softtennis-score.csv',csv,'text/csv')}
 function dl(name,text,type){const u=URL.createObjectURL(new Blob([text],{type:type+';charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-function makeSample(){let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
- const m={id:'sample',created:0,date:'見本',me:'山田・佐藤',opp:'青葉中',fmt:7,singles:false,first:'me',evt:'練習試合',goal:'1本目のサーブを7割入れる',adv:true,fmMe:'gankou',fmOpp:'dfront',pl:[{n:'山田',pos:'back'},{n:'佐藤',pos:'front'}],fs:0,rr:0,next:'',points:[]};
- const sh=['stroke','stroke','volley','smash','lob','midlob','receive'];
- while(!replay(m).fin){const r0=replay(m),srv=r0.server,x=rnd(),ro=roles(m,r0);
-  if(srv==='me'&&x<.05){m.points.push({w:'opp',srv,sv:0,how:'miss',shot:'serve',...ro});continue}
-  const w=rnd()<.52?'me':'opp',how=rnd()<.4?'nice':'miss';
-  m.points.push({w,srv,sv:srv==='me'?(rnd()<.68?1:2):null,how,who:rnd()<.45?'front':'back',shot:sh[Math.floor(rnd()*sh.length)],miss:how==='miss'?['net','net','left','long','right','other'][Math.floor(rnd()*6)]:null,rally:1+Math.floor(rnd()*rnd()*14),svc:srv==='me'?['center','body','wide'][Math.floor(rnd()*3)]:null,rcv:srv==='opp'?['bf','bf','bb','ff','atk','lob','tb','tc','tf'][Math.floor(rnd()*9)]:null,hand:rnd()<.65?'fh':'bh',vh:null});const q=m.points[m.points.length-1];Object.assign(q,ro);if(q.shot==='serve')q.hand=null;q.pa=(q.w==='me')===(q.how==='nice')?(q.who==='back'?0:1):null;if(q.shot==='volley')q.vh=['low','mid','mid','high'][Math.floor(rnd()*4)]}
+function makeSample(){let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647,pk=a=>a[Math.floor(rnd()*a.length)];
+ const m={id:'sample',created:0,date:'見本',me:'山田・佐藤',opp:'青葉A・青葉B',fmt:7,singles:false,first:'me',evt:'練習試合',goal:'1本目のサーブを7割入れる',adv:true,fmMe:'gankou',fmOpp:'dfront',pl:[{id:'さくら中｜山田',n:'山田',team:'さくら中',pos:'back'},{id:'さくら中｜佐藤',n:'佐藤',team:'さくら中',pos:'front'}],fs:0,rr:0,op:[{id:'青葉中｜青葉A',n:'青葉A',team:'青葉中',pos:'back'},{id:'青葉中｜青葉B',n:'青葉B',team:'青葉中',pos:'front'}],ofs:0,orr:0,next:'',points:[]};
+ while(!replay(m).fin){const r=replay(m),x=rnd(),q={sv:x<.06?'0':x<.66?'1':'2',svc:pk(Object.keys(SVC)),rcv:pk(Object.keys(RCV))};
+  if(q.sv!=='1')q.sf1=pk(Object.keys(SF));if(q.sv==='0')q.sf2=pk(Object.keys(SF));
+  if(q.sv!=='0'){const sd=rnd()<.5?'p':'o',ix=rnd()<.55?0:1,odd=(sd==='p'?'me':'opp')===r.server;q.act=sd+ix;q.how=rnd()<.4?'nice':'miss';
+   q.shot=ix===1?pk(['volley','volley','smash','stroke']):pk(['stroke','stroke','lob','midlob','receive']);if(q.shot==='receive'&&odd)q.shot='stroke';
+   q.hand=rnd()<.62?'fh':'bh';if(q.shot==='volley')q.vh=pk(['low','mid','mid','high']);if(q.how==='miss'){q.miss=pk(['net','net','left','long','right','other']);if(rnd()<.12)q.lure='1'}
+   let ra=1+Math.floor(rnd()*rnd()*12);if((ra%2===1)!==odd)ra++;q.rally=q.shot==='receive'?2:ra;q.ftm=Math.floor(rnd()*3);q.fto=Math.floor(rnd()*3)}
+  const p=makePoint(m,r,q);p.t=0;m.points.push(p)}
  return m}
 
 /* ---- 試合一覧 ---- */
@@ -549,7 +619,7 @@ function renderList(){const all=Object.values(M).sort((a,b)=>b.created-a.created
  const bk='<div class="bk"><button id="bkSave">バックアップを保存</button><label class="bkL">バックアップから戻す<input type="file" id="bkLoad" accept=".json,application/json" hidden></label><span class="muted" id="bkMsg">記録はこの端末の中だけにあります。ときどきバックアップしておくと安心です。</span></div>';
  if(!all.length){v.innerHTML='<h2>試合一覧</h2>'+bk+'<p>まだ記録がありません。</p>';bindBk();return}
  v.innerHTML='<h2>試合一覧</h2>'+bk+all.map(m=>{const r=replay(m),res=r.fin?(r.fin==='me'?['w','勝ち']:['l','負け']):['p','途中'];
-  return'<div class="mi"><div><b>'+esc(m.me)+' vs '+esc(m.opp)+'</b> <span class="res '+res[0]+'">'+res[1]+'</span><div class="muted">'+esc(m.date)+(m.evt?'・'+esc(m.evt):'')+'・'+m.points.length+'ポイント</div></div><div class="sc">'+r.g.me+' - '+r.g.opp+'</div><div class="acts"><button data-a="rec" data-id="'+esc(m.id)+'">'+(r.fin?'記録を見る':'続きを記録')+'</button><button data-a="ana" data-id="'+esc(m.id)+'">ふりかえり</button><button class="del" data-a="del" data-id="'+esc(m.id)+'">削除</button></div></div>'}).join('');bindBk()}
+  return'<div class="mi"><div><b>'+esc(m.me)+' vs '+esc(m.opp)+'</b> <span class="res '+res[0]+'">'+res[1]+'</span><div class="muted">'+esc(m.date)+(m.evt?'・'+esc(m.evt):'')+(()=>{const t=L=>[...new Set((L||[]).map(q=>q.team).filter(Boolean))].join('・');const a=t(m.pl),b=t(m.op);return a||b?'・'+esc(a||'—')+' vs '+esc(b||'—'):''})()+'・'+m.points.length+'ポイント</div></div><div class="sc">'+r.g.me+' - '+r.g.opp+'</div><div class="acts"><button data-a="rec" data-id="'+esc(m.id)+'">'+(r.fin?'記録を見る':'続きを記録')+'</button><button data-a="ana" data-id="'+esc(m.id)+'">ふりかえり</button><button class="del" data-a="del" data-id="'+esc(m.id)+'">削除</button></div></div>'}).join('');bindBk()}
 function bindBk(){$('#bkSave').onclick=()=>{const d=new Date();dl('softtennis-backup-'+d.getFullYear()+(d.getMonth()+1+'').padStart(2,'0')+(d.getDate()+'').padStart(2,'0')+'.json',JSON.stringify({app:'softtennis-note',v:1,matches:Object.values(M)}),'application/json')};
  $('#bkLoad').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());let n=0;(j.matches||[]).forEach(m=>{if(m&&typeof m.id==='string'&&Array.isArray(m.points)&&(!M[m.id]||(m.updated||0)>(M[m.id].updated||0))){M[m.id]=m;n++}});saveLocal();renderList();$('#bkMsg').textContent=n+'試合を読みこみました。'}catch(err){$('#bkMsg').textContent='読みこめませんでした。バックアップのファイルを選んでください。'}}}
 $('#v-list').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const id=b.dataset.id,m=M[id];if(!m)return;

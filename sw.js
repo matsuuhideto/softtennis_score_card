@@ -1,6 +1,6 @@
 // ソフトテニス スコアノート Service Worker
 // アプリを更新したら VERSION の数字を上げると、新しい版に切りかわります。
-const VERSION = 'v57';
+const VERSION = 'v60';
 const APP = 'stn-app-' + VERSION;
 const FONTS = 'stn-fonts';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './js/core.js', './js/words.js', './js/rules.js', './js/analysis.js', './js/store.js', './js/ui.js', './js/main.js'];

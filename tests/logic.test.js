@@ -57,4 +57,12 @@ allT.forEach(t=>ok(A.basisOf(t.slice(2)),'根拠がないコメント：'+t));
 const gf=path.join(__dirname,'golden.json');
 if(process.argv.includes('--update')||!fs.existsSync(gf)){fs.writeFileSync(gf,JSON.stringify(snap,null,1));console.log('golden.json を作りました')}
 else{const g=JSON.parse(fs.readFileSync(gf,'utf8'));for(const k of Object.keys(snap))eq(snap[k],g[k],'見本データの分析結果「'+k+'」が前と同じ')}
+
+/* サーブのボディ：得点率が高くてもほめず、課題として出す */
+{const b=JSON.parse(JSON.stringify(sm));b.points.forEach(p=>{if(p.srv==='me'&&(p.sv===1||p.sv===2)){p.svc='body';p.w='me'}});
+ const Sb=A.stats([b]),all=[...A.tips(Sb,b,true),...A.tips(Sb,b,true,'pair')].map(x=>x.p+' '+x.x),ind=Object.values(Sb.ind).flatMap(x=>A.tipsInd(x).map(t=>t.p+' '+t.x));
+ ok(all.some(t=>/^3 サーブがボディに/.test(t)),'ボディに集まると課題（試合）');
+ ok(ind.some(t=>/^3 サーブがボディに/.test(t)),'ボディに集まると課題（選手、得点率が高くても）');
+ ok(![...all,...ind].some(t=>/^1 .*ボディ/.test(t)),'ボディはほめない');
+ ok(A.basisOf('サーブがボディに60%集まっています'),'ボディの課題に根拠の説明がある');}
 console.log((fail?'NG ':'OK ')+pass+'件成功・'+fail+'件失敗');process.exit(fail?1:0);

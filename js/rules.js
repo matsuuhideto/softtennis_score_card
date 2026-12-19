@@ -35,7 +35,7 @@ function makePoint(m,r,s,wf){if(s.shot==='stk')s={...s,shot:s.stk||'stroke'};con
  if(RM)s={...s,act:L0?null:rcvKey(m,r),how:L0?null:'miss',shot:L0?null:'receive',lure:null,omi:null,ftm:null,fto:null,rally:2};
  if(AC)s={...s,act:L0?null:srvKey(m,r),how:L0?null:'nice',shot:L0?null:'serve',hand:null,rcv:null,miss:null,lure:null,omi:null,fe:null,ftm:null,fto:null,rally:1};
  if(RA)s={...s,act:L0?null:rcvKey(m,r),how:L0?null:'nice',shot:L0?null:'receive',hand:null,miss:null,lure:null,omi:null,fe:null,ftm:null,fto:null,rally:2};const SV=svOf(s),w=dWin(r,s)||wf;if(!w)return null;const df=SV==='0',i=r.c.me+r.c.opp;
- const p={w,srv:r.server,sv:SV!=null?+SV:null,ss:i%2===0?'R':'L',sf1:s.f1==='out'?(s.sf1||null):null,sf2:df?(s.sf2||null):null,t:Date.now()};Object.assign(p,roles(m,r));if(AC)p.ace=1;if(RA)p.ra=1;if(RM)p.rm=1;if(VT!=null&&!Number.isNaN(VT))p.vt=VT;
+ const p={w,srv:r.server,sv:SV!=null?+SV:null,ss:i%2===0?'R':'L',sf1:s.f1==='out'?(s.sf1||null):null,sf2:df?(s.sf2||null):null,t:Date.now()};Object.assign(p,roles(m,r));if(AC)p.ace=1;if(RA)p.ra=1;if(RM)p.rm=1;if(VT!=null&&!Number.isNaN(VT))p.vt=VT;{const VS=parseT(s.vs);if(VS!=null&&!Number.isNaN(VS)&&!(p.vt!=null&&VS>p.vt))p.vs=VS}
  if(df){p.how='miss';p.shot='serve';p.miss=null;p.hand=null;const si=r.server==='me'?p.ps:p.ops;p.actor=(r.server==='me'?'p':'o')+(si??0)}
  else{p.how=s.how||null;p.shot=s.shot||null;p.miss=s.how==='miss'?(s.miss||null):null;p.hand=s.shot&&s.shot!=='serve'?(s.hand||null):null;if(s.how==='miss'&&s.lure&&!m.singles)p.lure=true;if(s.omi&&!m.singles)p.omi=true;if(s.act)p.actor=s.act}
  if(p.actor){const sd=p.actor[0]==='p'?'me':'opp',ix=+p.actor.slice(1),L=sd==='me'?m.pl:m.op;p.who=!df&&!m.singles&&L&&L[ix]?L[ix].pos:null;if(sd==='me'){p.pa=ix;p.oa=null}else{p.oa=ix;p.pa=null}}
@@ -43,7 +43,7 @@ function makePoint(m,r,s,wf){if(s.shot==='stk')s={...s,shot:s.stk||'stroke'};con
   if(p.rally===2&&p.actor&&(p.actor[0]==='p')!==(p.srv==='me')&&STK.includes(p.shot)){p.rstk=p.shot;p.shot='receive'}
   if(!m.singles&&!df){let a=s.ftm,b=s.fto;const fv=p.actor&&p.who==='front'&&(p.shot==='volley'||p.shot==='smash');if(fv&&p.actor[0]==='p')a=Math.max(a||0,1);if(fv&&p.actor[0]==='o')b=Math.max(b||0,1);p.ftm=a??null;p.fto=b??null}}
  return p}
-function selFromPoint(p){const s={};if(p.vt!=null)s.vt=fmtT(Math.round(p.vt));if(p.sv===1)s.f1='in';else if(p.sv===2){s.f1='out';s.f2='in'}else if(p.sv===0){s.f1='out';s.f2='out'}else if(p.sf1)s.f1='out';
+function selFromPoint(p){const s={};if(p.vt!=null)s.vt=fmtT(Math.round(p.vt));if(p.vs!=null)s.vs=fmtT(Math.round(p.vs));if(p.sv===1)s.f1='in';else if(p.sv===2){s.f1='out';s.f2='in'}else if(p.sv===0){s.f1='out';s.f2='out'}else if(p.sf1)s.f1='out';
  ['sf1','sf2','svc','st1','st2','rcv','how','miss','shot','hand','vh','fe'].forEach(k=>{if(p[k]!=null)s[k]=String(p[k])});if(p.actor&&p.sv!==0)s.act=p.actor;if(p.lure)s.lure='1';if(p.omi)s.omi='1';if(p.rally)s.rally=p.rally;if(p.ftm!=null)s.ftm=p.ftm;if(p.fto!=null)s.fto=p.fto;
  if(STK.includes(s.shot)){s.stk=s.shot;s.shot='stk'}if(p.ace||(p.shot==='serve'&&p.how==='nice')){if(p.sv===2)s.f2='ace';else s.f1='ace';['act','how','shot','hand','rally'].forEach(k=>delete s[k])}if(p.ra||(p.shot==='receive'&&p.how==='nice')){s.ra='1';['act','how','shot','hand','rally'].forEach(k=>delete s[k])}else if(p.rm||(p.shot==='receive'&&p.how==='miss')){s.ra='miss';['act','how','shot','rally','stk'].forEach(k=>delete s[k])}if(p.sv===0){delete s.how;delete s.shot;delete s.stk}return s}
 function ptDesc(m,p){if(p.sv===0)return'ダブルフォルト'+(p.sf2?'（'+SF[p.sf2]+'）':'');if(p.ace||(p.shot==='serve'&&p.how==='nice'))return(p.actor?actorName(m,p.actor)+' ':'')+'サービスエース'+(p.svc&&SVC[p.svc]?'（'+SVC[p.svc]+'）':'');if(p.ra||(p.shot==='receive'&&p.how==='nice'))return(p.actor?actorName(m,p.actor)+' ':'')+'レシーブエース'+(p.rcv&&RCVA[p.rcv]?'（'+RCVA[p.rcv]+'）':'');const a=[];if(p.actor)a.push(actorName(m,p.actor));if(p.hand&&p.shot)a.push(p.hand==='fh'?'フォア':'バック');if(p.shot)a.push(SHOT[p.shot]);if(p.how)a.push(p.how==='nice'?'決め球':'ミス'+(p.miss?'（'+MISS[p.miss]+'）':''));if(p.lure)a.push('前衛の動きで誘った');if(p.fe)a.push(p.fe==='forced'?'打たされたミス':'凡ミス');if(p.omi)a.push('お見合い');return a.length?a.join(' '):(p.sv===1?'1本目が入った':p.sv===2?'2本目が入った':'—')}
@@ -55,7 +55,9 @@ function ytEnds(m){const P=m.points,A=[];if(!P.length)return null;P.forEach((p,j
  return P.map((p,j)=>{let a=null,b=null;for(const x of A){if(x[0]<=j)a=x;if(x[0]>=j&&!b)b=x}
   if(a&&b&&a!==b)return a[1]+(j-a[0])/(b[0]-a[0])*(b[1]-a[1]);if(a&&a===b)return a[1];if(a)return a[1]+(j-a[0])*sl;return b[1]-(b[0]-j)*sl})}
 function ytStart(E,j){if(!E||E[j]==null)return null;const e=E[j],s=j>0&&E[j-1]!=null?Math.max(E[j-1]-2,e-45):e-20;return Math.max(0,Math.round(Math.min(s,e-3)))}
-function ytSec(m,j){return ytStart(ytEnds(m),j)}
+function ytSec(m,j){return ptStart(m,ytEnds(m),j)}
+// ポイントの再生開始位置：「ポイント開始」を記録していればその1秒前から、なければ前後の終了時間から推定
+function ptStart(m,E,j){const p=m.points[j];if(p&&p.vs!=null)return Math.max(0,Math.round(p.vs)-1);return ytStart(E,j)}
 function srvKey(m,r){const ro=roles(m,r);return r.server==='me'?'p'+(ro.ps??0):'o'+(ro.ops??0)}
 // 選手ID：名前と所属から作るUUID（以前の「所属｜名前」から自動で変換される）
 const pid=(n,t)=>detUUID((t||'')+'｜'+n);

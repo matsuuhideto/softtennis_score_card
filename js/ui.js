@@ -6,7 +6,7 @@ let ytFixJ=null;
 function ytSync(m){const u=$('#ytU'),o=$('#ytO');if(document.activeElement!==u)u.value=m.yt||'';if(document.activeElement!==o)o.value=m.yto!=null?fmtT(m.yto):'';
  const msg=$('#ytMsg');msg.textContent=m.yt&&!ytId(m.yt)?'このURLからは動画が見つかりません。YouTubeの「共有」でコピーしたURLを入れてください。':m.yt&&!ytEnds(m)?'まだ動画の時間が1つも入っていません。ポイントを記録するときに「動画の時間」を入れるか、「✎」で入れると「▶」が出ます。':'各ポイントの「▶」で、その場面から動画を開けます。記録するときに「動画の時間」を入れたポイントは正確に、入れていないポイントは前後の入れたポイントの間を等分して計算します。時間が入っていないポイントは「✎」であとから直せます。最後のポイントだけでも入れると、全体が動画の長さに収まります。'}
 function renderRec(){
- const m=M[curId];$('#setupBox').hidden=!!m&&!showSetup;$('#input').hidden=!m||showSetup;$('#doneBox').hidden=true;$('.board').hidden=!m||showSetup;
+ const m=M[curId];$('#setupBox').hidden=!!m&&!showSetup;$('#input').hidden=!m||showSetup;$('#ytWrap').hidden=!m||showSetup;$('#doneBox').hidden=true;$('.board').hidden=!m||showSetup;
  if(showSetup||!m){infoOpen=false;$('#infoBox').hidden=true;$('#endBox').hidden=true;renderSetup();$('#setupBox').hidden=false;$('#ptBox').hidden=true;$('#lastPt').hidden=true;$('#toast').hidden=true;return}
  ytMount(m);
  ensureOp(m);if(editIdx!=null&&editIdx>=m.points.length)editIdx=null;const r=replay(editIdx!=null?{...m,points:m.points.slice(0,editIdx)}:m),i=r.c.me+r.c.opp;
@@ -91,7 +91,7 @@ let lastAdd=0,lastKey='',toastT=null;
 function toast(t){const b=$('#toast');$('#toastTxt').textContent=t;b.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{b.hidden=true},5000)}
 function add(wf){const m=M[curId];if(!m)return;const ky=wf||'go';if(ky===lastKey&&Date.now()-lastAdd<500)return;lastAdd=Date.now();lastKey=ky;ensureOp(m);
  if(editIdx!=null){const j=editIdx,r=replay({...m,points:m.points.slice(0,j)}),p=makePoint(m,r,sel,wf);if(!p)return;p.t=m.points[j].t||p.t;m.points[j]=p;reflow(m,j+1);editIdx=null;sel={};m.done=!!replay(m).fin;persist(m);renderRec();toTop();return}
- const r=replay(m);if(r.fin)return;const yo=ytReady&&!$('#ytPl').hidden;if(yo&&!(sel.vt&&String(sel.vt).trim())){const t=ytT();if(t!=null)sel.vt=fmtT(t)}const p=makePoint(m,r,sel,wf);if(!p)return;if(yo&&$('#ytAuto').checked&&!replay({...m,points:m.points.concat([p])}).fin)setTimeout(()=>{try{ytP.playVideo()}catch(e){}},300);if(sel.st1||sel.st2){m.sty=m.sty||{};m.sty[srvKey(m,r)]={st1:sel.st1||null,st2:sel.st2||null}}m.points.push(p);sel={};persist(m);renderRec();toTop();toast(nm(m,p.w)+'の得点を記録しました')}
+ const r=replay(m);if(r.fin)return;const yo=ytReady&&ytVis();if(yo&&!(sel.vt&&String(sel.vt).trim())){const t=ytT();if(t!=null)sel.vt=fmtT(t)}const p=makePoint(m,r,sel,wf);if(!p)return;if(yo&&$('#ytAuto').checked&&!replay({...m,points:m.points.concat([p])}).fin)setTimeout(()=>{try{ytP.playVideo()}catch(e){}},300);if(sel.st1||sel.st2){m.sty=m.sty||{};m.sty[srvKey(m,r)]={st1:sel.st1||null,st2:sel.st2||null}}m.points.push(p);sel={};persist(m);renderRec();toTop();toast(nm(m,p.w)+'の得点を記録しました')}
 function keepSel(){sel={}}
 function toTop(){try{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}catch(e){scrollTo(0,0)}}
 $('#wMe').onclick=()=>add('me');
@@ -117,13 +117,14 @@ function ytMount(m){const id=ytId(m&&m.yt),box=$('#ytPl');if(!id||IS_ART||locati
   ytP=new YT.Player('ytPlayer',{videoId:id,playerVars:{playsinline:1,rel:0},events:{onReady:()=>{ytReady=true},
    onStateChange:e=>{$('#ytPP').textContent=e.data===1?'⏸ 止める':'▶ 再生'},
    onError:()=>{ytReady=false;$('#ytNow').textContent='この動画はここでは再生できません。YouTubeの動画の設定で「埋め込みを許可」をオンにしてください。'}}})})}
+const ytVis=()=>{const b=$('#ytPl');return !b.hidden&&b.offsetParent!==null};
 const ytT=()=>{try{return Math.floor(ytP.getCurrentTime()||0)}catch(e){return null}};
-setInterval(()=>{if(!ytReady||$('#ytPl').hidden)return;const t=ytT();$('#vtIn').placeholder='空のままなら、いまの再生位置が入ります';if(t!=null)$('#ytNow').textContent='いまの再生位置 '+fmtT(t)+'。動画を止めて記録すると、この時間が「動画の時間」に自動で入ります。'},500);
+setInterval(()=>{if(!ytReady||!ytVis())return;const t=ytT();$('#vtIn').placeholder='空のままなら、いまの再生位置が入ります';if(t!=null)$('#ytNow').textContent='いまの再生位置 '+fmtT(t)+($('#input').hidden?'':'。動画を止めて記録すると、この時間が「動画の時間」に自動で入ります。')},500);
 $('#ytTg').onclick=()=>{ytHide=!ytHide;if(ytHide&&ytReady)try{ytP.pauseVideo()}catch(e){};renderRec()};
 $('#ytPP').onclick=()=>{if(!ytReady)return;try{ytP.getPlayerState()===1?ytP.pauseVideo():ytP.playVideo()}catch(e){}};
 $('#ytB5').onclick=()=>{if(ytReady)try{ytP.seekTo(Math.max(0,ytT()-5),true)}catch(e){}};
 $('#ytF5').onclick=()=>{if(ytReady)try{ytP.seekTo(ytT()+5,true)}catch(e){}};
-$('#ptList').addEventListener('click',e=>{const a=e.target.closest('a.ytl');if(!a||!ytReady||$('#ytPl').hidden)return;const t=parseInt(new URL(a.href).searchParams.get('t'))||0;e.preventDefault();e.stopPropagation();
+$('#ptList').addEventListener('click',e=>{const a=e.target.closest('a.ytl');if(!a||!ytReady||!ytVis())return;const t=parseInt(new URL(a.href).searchParams.get('t'))||0;e.preventDefault();e.stopPropagation();
  if(ytHide){ytHide=false;renderRec()}try{ytP.seekTo(t,true);ytP.playVideo()}catch(e){}toTop()},true);
 $('#vtIn').addEventListener('input',()=>{sel.vt=$('#vtIn').value});
 $('#ytU').addEventListener('change',()=>{const m=M[curId];if(!m)return;m.yt=$('#ytU').value.trim()||null;persist(m);renderRec()});

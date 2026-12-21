@@ -143,11 +143,11 @@ nav button[aria-current=true]{background:var(--clay);color:#fff}
  <div class="grp" id="gAct"><b>③ 最後に打った人</b><div class="chips" data-k="act" id="actChips"></div></div>
  <div class="grp" id="gRes"><b>④ 結果</b><div class="chips" data-k="how">
   <button class="chip" data-v="nice">決め球<small>相手が取れない球</small></button>
-  <button class="chip" data-v="miss">ミス<small>ネットやアウト</small></button></div></div>
+  <button class="chip" data-v="miss">ミス<small>ネットやアウト</small></button></div>
+  <div class="chips" id="howS" hidden><button class="chip" data-v="nice">決め球<small>相手が取れない球</small></button><button class="chip" data-v="unforced">凡ミス<small>余裕のある球でのミス</small></button><button class="chip" data-v="forced">打たされたミス<small>強い球・厳しいコースで崩された</small></button></div></div>
  <div class="grp" id="gMiss" hidden><b>ミスの種類 <small>左右は打った人から見て</small></b><div class="chips" data-k="miss">
   <button class="chip" data-v="net">ネット</button><button class="chip" data-v="left">左サイドアウト</button><button class="chip" data-v="long">バックアウト<small>うしろに出た</small></button><button class="chip" data-v="right">右サイドアウト</button><button class="chip" data-v="other">その他</button></div>
-  <div class="chips" data-k="lure" style="margin-top:8px"><button class="chip lure" data-v="1">前衛の動きで誘ったミス<small>ポーチに出るふり・フェイントなど</small></button></div>
-  <div class="chips adv-i" data-k="fe" style="margin-top:8px"><button class="chip" data-v="forced">打たされたミス<small>強い球・厳しいコースで崩された</small></button><button class="chip" data-v="unforced">凡ミス<small>余裕のある球でのミス</small></button></div></div>
+  <div class="chips" data-k="lure" style="margin-top:8px"><button class="chip lure" data-v="1">前衛の動きで誘ったミス<small>ポーチに出るふり・フェイントなど</small></button></div></div>
  <div class="grp" id="gOmi" hidden><b>お見合い・センター <small>あてはまるときだけ</small></b><div class="chips" data-k="omi"><button class="chip" data-v="1">お見合い・センターの失点<small>2人の間を抜かれた／どちらも取らなかった</small></button></div></div>
  <div class="grp" id="gShot"><b>⑤ 打ち方</b><div class="chips" data-k="shot">
   <button class="chip" data-v="stk">ストローク<small>バウンド後に打つ</small></button>
@@ -307,12 +307,11 @@ dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:6px 12px;font-size:1
 <dt>前衛の動きで誘ったミス</dt><dd>前衛がポーチに出るふりやフェイントで相手をあせらせ、ミスさせたポイント。前衛の働きとして数える。</dd>
 <dt>フットフォルト</dt><dd>サーブを打つときにベースラインをふむなどの反則。</dd>
 <dt>3球目以内の得点率</dt><dd>ファーストサーブが入ったポイントのうち、サーバー側の2打目（3球目）までに得点した割合。相手のミスもふくむ。ファーストサーブの攻撃力の目安。</dd>
-<dt>4球目以内に決められた率</dt><dd>セカンドサーブが入ったポイントのうち、レシーバー側の2打目（4球目）までに相手の決め球（または相手に打たされたミス）で失点した割合。低いほど、セカンドで主導権を渡していない。</dd>
+<dt>4球目以内に決められた率</dt><dd>セカンドサーブが入ったポイントのうち、レシーバー側の2打目（4球目）までに相手の決め球で失点した割合。低いほど、セカンドで主導権を渡していない。</dd>
 <dt>サーブ有効率 / レシーブ有効率</dt><dd>自分たちのサーブのとき3本以内、相手のサーブのとき4本以内でラリーが終わって得点した割合。サーブ・レシーブからの攻めが効いているかの目安。</dd>
 <dt>上から / 下から（カット）</dt><dd>サーブの打ち方。上からはオーバーハンドで打つサーブ、下からは下から切るように打つカットサーブ。</dd>
 <dt>右サイド / 左サイド</dt><dd>サーブを打つ位置。各ゲームの1・3・5…本目は右サイド、2・4・6…本目は左サイドから打つ。だれがどちらでレシーブするかはペアによってちがうので、位置で分けて集計する。</dd>
-<dt>打たされたミス / 凡ミス</dt><dd>上級モードで、ミスを2つに分ける。走らされた・体の正面に強く来た・ネット前で詰められたなど、相手に崩されたミスは「打たされたミス」。余裕をもって構えて打ったのにミスしたら「凡ミス」。前衛の動きで誘ったミスは「打たされたミス」に入る。</dd>
-<dt>お見合い</dt><dd>2人の間（センター）に来たボールを、どちらが取るか迷って取れなかったり、間を抜かれたりする失点。ペアの声かけと役割分担の目安。</dd>
+<dt>凡ミス / 打たされたミス（シングルス）</dt><dd>シングルスでは、結果を「決め球」「凡ミス」「打たされたミス」の3つから選ぶ。走らされた・体の正面に強く来たなど、相手に崩されたミスは「打たされたミス」。余裕をもって構えて打ったのにミスしたら「凡ミス」。ダブルスは「決め球」「ミス」の2つ。</dd> <dt>お見合い</dt><dd>2人の間（センター）に来たボールを、どちらが取るか迷って取れなかったり、間を抜かれたりする失点。ペアの声かけと役割分担の目安。</dd>
 <dt>ラリーの数</dt><dd>そのポイントで、両方あわせて何回打ったか。サーブも1回と数える。</dd>
 </dl><p class="muted">記録はこの端末に保存され、クラウドが使えるときはクラウドにも保存されます。機種変更の前には「試合一覧」からバックアップを保存しておくと安心です。</p></details></footer>
 

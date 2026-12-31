@@ -15,6 +15,13 @@ self.addEventListener('activate', e => {
   )).then(() => self.clients.claim()));
 });
 
+// 保存分が消えていたら（ほかのアプリの古い版が消すことがある）、つながったときに1組まるごと取り直す
+const heal = async () => {
+  const c = await caches.open(APP);
+  const hits = await Promise.all(FILES.map(u => c.match(u)));
+  if (!hits.every(Boolean)) await c.addAll(FILES.map(u => new Request(u, { cache: 'reload' })));
+};
+
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
@@ -31,7 +38,9 @@ self.addEventListener('fetch', e => {
   if (url.origin !== location.origin) return;
   // ページ本体：ネットにつながれば最新、つながらなければキャッシュ
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(APP).then(c => c.put('./index.html', cp)); return r; })
+    const net = fetch(req).then(r => { const cp = r.clone(); caches.open(APP).then(c => c.put('./index.html', cp)); return r; });
+    e.waitUntil(net.then(heal).catch(() => {}));
+    e.respondWith(net
       .catch(() => caches.match('./index.html')));
     return;
   }

@@ -3,8 +3,6 @@
 ■ フォルダの中身
 ・index.html … 画面のもと
 ・js/ … プログラム（core 共通／words ことば／rules ルールと記録／analysis 計算と分析／store 保存の窓口／ui 画面／main 起動）
-・docs/schema.md … データ形式の定義書（Supabaseに移すときの設計書）
-・supabase/schema.sql … Supabaseの表の作り方
 ・tests/ … 自動テスト（使い方は tests/README.txt）
 
 ■ 公開のしかた（例：GitHub Pages・無料）

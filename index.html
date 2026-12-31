@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ソフトテニス スコアノート</title>
-<meta name="claude:search" content="ソフトテニスの試合を1ポイントずつ記録して、サーブ・レシーブ・ショットの成績と分析コメントを出すスコアシートアプリ。試合を記録し、ふりかえりで課題と良かった点を確かめ、選手ごとの成長を推移で見られる。中学生にもわかる言葉と競技用語を切りかえられる、部活向けのスコアブック。">
+<meta name="description" content="ソフトテニスの試合を1ポイントずつ記録して、サーブ・レシーブ・ショットの成績と分析コメントを出すスコアシートアプリ。試合を記録し、ふりかえりで課題と良かった点を確かめ、選手ごとの成長を推移で見られる。中学生にもわかる言葉と競技用語を切りかえられる、部活向けのスコアブック。">
 <meta name="theme-color" content="#c8553d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -34,8 +34,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .muted{color:var(--mute);font-size:14px}
 :root[data-dark=on]{color-scheme:dark!important}:root[data-dark=off]{color-scheme:light!important}
 :root[data-mode=pro] body,:root[data-mode=pro] body *{font-family:"Zen Kaku Gothic New",system-ui,sans-serif!important}
-:root[data-mode=pro] .grp.adv>b::after{content:"詳細"}
-@media print{:root,:root[data-dark=on],:root[data-theme=dark]{color-scheme:light!important}*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}body{background:#fff!important;color:#1d1512!important}nav,.top .tr,#input,.toast,#ytBox,.mi .acts,#dUndo,#dNew,.tabs~button,footer{display:none!important}.box,.tips,.mi,.done{break-inside:avoid}a.ytl{display:none}}
+:root@media print{:root,:root[data-dark=on],:root[data-theme=dark]{color-scheme:light!important}*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}body{background:#fff!important;color:#1d1512!important}nav,.top .tr,#input,.toast,#ytBox,.mi .acts,#dUndo,#dNew,.tabs~button,footer{display:none!important}.box,.tips,.mi,.done{break-inside:avoid}a.ytl{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -44,7 +43,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0}
 .top h1{font-size:20px;margin:0;display:flex;align-items:center;gap:8px}
 .top h1 i{width:16px;height:16px;border-radius:50%;background:var(--ball);box-shadow:inset -3px -3px 0 rgba(0,0,0,.12)}
-.tr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.tr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}#langSel{min-height:36px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:13px;padding:2px 6px}
 #modeBtn,#themeBtn{min-height:40px;font-size:13px;padding:6px 10px;border-radius:99px;white-space:nowrap}
 #sync{font-size:13px;color:var(--mute);white-space:nowrap}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
@@ -52,8 +51,8 @@ nav .wrap{display:flex;gap:6px;padding-block:8px}
 nav button{flex:1;border:0;background:transparent;font-weight:700}
 nav button[aria-current=true]{background:var(--clay);color:#fff}
 </style>
-<div class="wrap top"><h1><i></i>ソフトテニス スコアノート</h1><div class="tr"><span id="sync">この端末に保存</span><button id="themeBtn" data-keep></button><button id="modeBtn" data-keep></button></div></div>
-<nav><div class="wrap"><button data-tab="rec" aria-current="true">記録する</button><button data-tab="ana">ふりかえり</button><button data-tab="pl">選手</button><button data-tab="list">試合一覧</button></div></nav>
+<div class="wrap top"><h1 data-i18n-html="html.page.1"><i></i>ソフトテニス スコアノート</h1><div class="tr"><span id="sync" data-i18n="html.sync.1">この端末に保存</span><button id="themeBtn" data-keep></button><button id="modeBtn" data-keep></button><select id="langSel" data-keep></select></div></div>
+<nav><div class="wrap"><button data-tab="rec" aria-current="true" data-i18n="html.page.2">記録する</button><button data-tab="ana" data-i18n="html.page.3">ふりかえり</button><button data-tab="pl" data-i18n="html.page.4">選手</button><button data-tab="list" data-i18n="html.page.5">試合一覧</button></div></nav>
 
 <style>
 .board{background:var(--clay);color:#fff;padding:18px 0 22px;position:relative}
@@ -74,9 +73,9 @@ nav button[aria-current=true]{background:var(--clay);color:#fff}
 <main id="v-rec">
 <section class="board"><div class="wrap">
  <div class="court">
-  <div class="side"><div class="nm" id="nmMe"></div><div class="gm" id="gMe">0</div><div class="gl">ゲーム</div></div>
+  <div class="side"><div class="nm" id="nmMe"></div><div class="gm" id="gMe">0</div><div class="gl" data-i18n="html.vrec.1">ゲーム</div></div>
   <div class="mid"><div class="call" id="call">0 - 0</div><div class="sub" id="sub"></div><div id="bdg"></div></div>
-  <div class="side"><div class="nm" id="nmOpp"></div><div class="gm" id="gOpp">0</div><div class="gl">ゲーム</div></div>
+  <div class="side"><div class="nm" id="nmOpp"></div><div class="gm" id="gOpp">0</div><div class="gl" data-i18n="html.vrec.1">ゲーム</div></div>
  </div>
  <div class="info"><span id="fmtInfo"></span><span id="goalInfo"></span></div>
 </div></section>
@@ -108,6 +107,7 @@ nav button[aria-current=true]{background:var(--clay);color:#fff}
 .editbar{position:sticky;top:62px;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--ball);color:#1d1512;border-radius:12px;padding:6px 6px 6px 12px;margin-bottom:12px;font-weight:700}.editbar button{min-height:40px}
 .pl{list-style:none;margin:8px 0 24px;padding:0;display:grid;gap:6px}.pt{width:100%;display:grid;grid-template-columns:5.4em 7.5em minmax(0,1fr);gap:8px;align-items:center;text-align:left;font-size:14px;padding:8px 10px}.pt.on{border-color:var(--ink);background:color-mix(in srgb,var(--ball) 30%,var(--card))}.pt.dim{opacity:.5}.pg{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}.pw{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pw.me{color:var(--clay)}.pw.op{color:light-dark(#2f5d8a,#7fb0e0)}
 .ytpl{margin:0 0 14px}.ytbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.ytbar button{min-height:40px}.ytfr{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}.ytfr.mini{aspect-ratio:auto;height:0}.ytfr iframe,#ytPlayer{position:absolute;inset:0;width:100%;height:100%;border:0}.ytctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}.ytctl button{min-height:44px;min-width:64px}.ytau{display:flex;gap:6px;align-items:center;font-size:14px}.ytau input{width:22px;height:22px}#ytNow{margin:6px 0 0;font-size:13px}.ytl.off{color:var(--mute);border-style:dashed}li:has(>.ytl){display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center}.ytfx{min-width:40px;min-height:40px;border:2px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;color:var(--mute)}.ytfx.on{color:var(--clay);border-color:var(--clay)}.ytfe{display:grid;gap:8px;background:var(--card);border:2px solid var(--clay);border-radius:12px;padding:10px 12px;margin:4px 0 8px}.ytfe label{display:grid;gap:4px;font-weight:700;font-size:14px}.ytfe input{border:2px solid var(--line);border-radius:10px;padding:8px;min-height:44px;background:var(--bg)}.ytfb{display:flex;gap:8px;flex-wrap:wrap}.ytfe p{margin:0;font-size:13px}.ytl{font-size:13px;font-weight:700;color:var(--clay);white-space:nowrap;padding:8px 6px;border:2px solid var(--line);border-radius:10px;text-decoration:none;font-variant-numeric:tabular-nums}
+.roster{margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:8px 12px}.roster summary{cursor:pointer;font-weight:700}.roster textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:6px}.rsBtns{margin-top:6px}#rsStat{font-weight:400;color:var(--mute);margin-left:6px}
 .vtw{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vtw label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}.vtw input{min-width:0}.ytst{border:2px solid var(--clay);color:var(--clay);background:var(--card);border-radius:12px;font-weight:700}.ytst.on{background:var(--clay);color:#fff}.ytfe .two2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ytbox{display:grid;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}.ytbox label{display:grid;gap:4px;font-size:14px;font-weight:700}.ytbox input{border:2px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);min-height:44px;width:100%}.ytbox p{margin:0;font-size:13px}
 #ptBox summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center}
@@ -121,56 +121,56 @@ nav button[aria-current=true]{background:var(--clay);color:#fff}
 .acts{padding-left:1.2em;margin:0 0 16px}.acts li{margin:6px 0}.acts li.ok b{color:var(--clay)}.pmt td{text-align:center}.goM{min-height:36px;padding:4px 10px;font-weight:700}
 .chip.ace[aria-pressed=true]{background:var(--ball);color:#1d1512;border-color:var(--ball)}
 .btnP{background:var(--clay);color:#fff;border-color:var(--clay);font-weight:700}
-.grp.adv>b::after{content:"上級";margin-left:6px;font-size:11px;background:var(--opp);color:#fff;border-radius:6px;padding:1px 6px;vertical-align:2px}
+.grp.adv>b::after{content:var(--advTag);margin-left:6px;font-size:11px;background:var(--opp);color:#fff;border-radius:6px;padding:1px 6px;vertical-align:2px}
 .fm{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px;align-items:center;margin-bottom:6px}.fm>span{font-size:14px;font-weight:700}
 .rally{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.rally output{font:800 28px "M PLUS Rounded 1c";min-width:2.2em;text-align:center}.rally button{min-width:48px;border-radius:99px;font-weight:700}
 #advBtn[aria-pressed=true]{background:light-dark(#2f5d8a,#3a6a98);color:#fff;border-color:transparent}
 </style>
 <section class="wrap" id="ytWrap" hidden>
- <div class="ytpl" id="ytPl" hidden><div class="ytbar"><b>動画を見ながら記録</b><button type="button" id="ytTg">動画を隠す</button></div><div class="ytfr" id="ytFr"><div id="ytPlayer"></div></div><div class="ytctl" id="ytCtl"><button type="button" id="ytB5" aria-label="5秒もどす">◀ 5秒</button><button type="button" id="ytPP" class="btnP">▶ 再生</button><button type="button" id="ytF5" aria-label="5秒すすむ">5秒 ▶</button><button type="button" id="ytSt" class="ytst">⏱ ポイント開始</button><label class="ytau"><input type="checkbox" id="ytAuto" checked> 記録したら続きを再生</label></div><p class="muted" id="ytNow">動画を読みこんでいます…</p></div>
+ <div class="ytpl" id="ytPl" hidden><div class="ytbar"><b data-i18n="html.ytPl.1">動画を見ながら記録</b><button type="button" id="ytTg" data-i18n="html.ytTg.1">動画を隠す</button></div><div class="ytfr" id="ytFr"><div id="ytPlayer"></div></div><div class="ytctl" id="ytCtl"><button type="button" id="ytB5" aria-label="5秒もどす" data-i18n="html.ytB5.2" data-i18n-aria="html.ytB5.1">◀ 5秒</button><button type="button" id="ytPP" class="btnP" data-i18n="html.ytPP.1">▶ 再生</button><button type="button" id="ytF5" aria-label="5秒すすむ" data-i18n="html.ytF5.2" data-i18n-aria="html.ytF5.1">5秒 ▶</button><button type="button" id="ytSt" class="ytst" data-i18n="html.ytSt.1">⏱ ポイント開始</button><label class="ytau"><input type="checkbox" id="ytAuto" checked> <span data-i18n="html.ytCtl.1">記録したら続きを再生</span></label></div><p class="muted" id="ytNow" data-i18n="html.ytNow.1">動画を読みこんでいます…</p></div>
 </section>
 <section class="panel wrap" id="input">
- <div class="editbar" id="editBar" hidden><span id="editTxt"></span><button id="editCancel">やめる</button></div>
- <div class="grp" id="gVt" hidden><b>動画の時間 <small>空欄のままでもかまいません</small></b><div class="vtw"><label>ポイント開始<input id="vsIn" inputmode="numeric" autocomplete="off" placeholder="例：330"></label><label>ポイント終了<input id="vtIn" inputmode="numeric" autocomplete="off" placeholder="例：343 → 3:43"></label></div><p class="muted" id="vtHint"></p></div>
- <div class="grp" id="gSv"><b id="svTitle">① サーブ</b>
-  <div class="srow"><span>1本目</span><div class="chips" data-k="f1"><button class="chip" data-v="in">入った</button><button class="chip" data-v="out">ミス</button><button class="chip ace" data-v="ace">サービスエース</button></div><div class="chips adv-i" data-k="st1"><button class="chip" data-v="over">上から</button><button class="chip" data-v="under">下から<small>カット</small></button></div></div></div>
- <div class="grp" id="gSf1" hidden><b>1本目のミス <small>どうミスした？</small></b><div class="chips" data-k="sf1"><button class="chip" data-v="net">ネット</button><button class="chip" data-v="long">オーバー</button><button class="chip" data-v="side">サイドアウト</button><button class="chip" data-v="center">センター側アウト</button><button class="chip" data-v="other">その他</button></div></div>
- <div class="grp" id="gS2" hidden><div class="srow"><span>2本目</span><div class="chips" data-k="f2"><button class="chip" data-v="in">入った</button><button class="chip df" data-v="out">ミス<small>ダブルフォルト</small></button><button class="chip ace" data-v="ace">サービスエース</button></div><div class="chips adv-i" data-k="st2"><button class="chip" data-v="over">上から</button><button class="chip" data-v="under">下から<small>カット</small></button></div></div></div>
- <div class="grp" id="gSf2" hidden><b>2本目のミス</b><div class="chips" data-k="sf2"><button class="chip" data-v="net">ネット</button><button class="chip" data-v="long">オーバー</button><button class="chip" data-v="side">サイドアウト</button><button class="chip" data-v="center">センター側アウト</button><button class="chip" data-v="other">その他</button></div></div>
- <div class="grp adv" id="gSvc"><b>サーブのコース</b><div class="chips" data-k="svc"><button class="chip" data-v="center">センター<small>真ん中</small></button><button class="chip" data-v="body">ボディ<small>体の正面</small></button><button class="chip" data-v="wide">ワイド<small>外側</small></button></div></div>
- <div class="grp" id="gRa" hidden><b>レシーブ <small>レシーブで決まったときだけ</small></b><div class="chips" data-k="ra"><button class="chip ace" data-v="1">レシーブエース<small>レシーブで決めた</small></button><button class="chip" data-v="miss">レシーブミス<small>レシーブがネット・アウト</small></button></div></div>
- <div class="grp adv" id="gRcv"><b id="rcvTitle">② レシーブのコース</b><div class="chips" data-k="rcv"><button class="chip" data-v="bf">後衛フォア<small>相手後衛のフォア側</small></button><button class="chip" data-v="bb">後衛バック<small>相手後衛のバック側</small></button><button class="chip" data-v="ff">前衛フォア<small>相手前衛のフォア側</small></button><button class="chip" data-v="fb">前衛バック<small>相手前衛のバック側</small></button><button class="chip" data-v="atk">前衛アタック<small>前衛の体をねらう</small></button><button class="chip" data-v="lob">前衛越えロブ<small>前衛の頭の上をこす</small></button><button class="chip" data-v="clob">センターロブ<small>2人の間の上をこす</small></button><button class="chip" data-v="tb">後衛側ツイスト</button><button class="chip" data-v="tc">センターツイスト</button><button class="chip" data-v="tf">前衛側ツイスト</button></div></div>
- <div class="grp" id="gAct"><b>③ 最後に打った人</b><div class="chips" data-k="act" id="actChips"></div></div>
- <div class="grp" id="gRes"><b>④ 結果</b><div class="chips" data-k="how">
-  <button class="chip" data-v="nice">決め球<small>相手が取れない球</small></button>
-  <button class="chip" data-v="miss">ミス<small>ネットやアウト</small></button></div>
-  <div class="chips" id="howS" hidden><button class="chip" data-v="nice">決め球<small>相手が取れない球</small></button><button class="chip" data-v="unforced">凡ミス<small>余裕のある球でのミス</small></button><button class="chip" data-v="forced">打たされたミス<small>強い球・厳しいコースで崩された</small></button></div></div>
- <div class="grp" id="gMiss" hidden><b>ミスの種類 <small>左右は打った人から見て</small></b><div class="chips" data-k="miss">
-  <button class="chip" data-v="net">ネット</button><button class="chip" data-v="left">左サイドアウト</button><button class="chip" data-v="long">バックアウト<small>うしろに出た</small></button><button class="chip" data-v="right">右サイドアウト</button><button class="chip" data-v="other">その他</button></div>
-  <div class="chips" data-k="lure" style="margin-top:8px"><button class="chip lure" data-v="1">前衛の動きで誘ったミス<small>ポーチに出るふり・フェイントなど</small></button></div></div>
- <div class="grp" id="gOmi" hidden><b>お見合い・センター <small>あてはまるときだけ</small></b><div class="chips" data-k="omi"><button class="chip" data-v="1">お見合い・センターの失点<small>2人の間を抜かれた／どちらも取らなかった</small></button></div></div>
- <div class="grp" id="gShot"><b>⑤ 打ち方</b><div class="chips" data-k="shot">
-  <button class="chip" data-v="stk">ストローク<small>バウンド後に打つ</small></button>
-  <button class="chip" data-v="volley">ボレー<small>ノーバウンドで打つ</small></button>
-  <button class="chip" data-v="smash">スマッシュ<small>上から強く打つ</small></button></div></div>
- <div class="grp" id="gStk" hidden><b>ストロークの種類 <small>選ばなければシュート</small></b><div class="chips" data-k="stk"><button class="chip" data-v="stroke">シュート<small>速い打球</small></button><button class="chip" data-v="midlob">中ロブ<small>前衛の頭の上をこす</small></button><button class="chip" data-v="lob">ロブ<small>高く上げる</small></button></div></div>
- <div class="grp adv" id="gVh" hidden><b>ボレーの高さ</b><div class="chips" data-k="vh"><button class="chip" data-v="low">ローボレー<small>ひざより低い</small></button><button class="chip" data-v="mid">ボレー<small>腰〜胸の高さ</small></button><button class="chip" data-v="high">ハイボレー<small>肩より高い</small></button></div></div>
- <div class="grp" id="gHand" hidden><b>フォア・バック <small>どっちで打った？</small></b><div class="chips" data-k="hand"><button class="chip" data-v="fh">フォアハンド</button><button class="chip" data-v="bh">バックハンド</button></div></div>
- <div class="grp adv" id="gRally"><b>ラリーの数 <small id="rHint">サーブも1回と数える</small></b><div class="rally"><button id="rMinus" aria-label="へらす">−</button><output id="rN">—</output><button id="rPlus" aria-label="ふやす">＋</button><span id="rQuick" class="rq"></span></div></div>
- <div class="grp adv" id="gFt"><b>前衛がボレー・スマッシュで触った回数 <small>決まった球もふくむ</small></b>
-  <div class="ft"><span id="ftMeL"></span><button data-ft="me" data-d="-1" aria-label="へらす">−</button><output id="ftMe">0</output><button data-ft="me" data-d="1" aria-label="ふやす">＋</button></div>
-  <div class="ft"><span id="ftOppL"></span><button data-ft="opp" data-d="-1" aria-label="へらす">−</button><output id="ftOpp">0</output><button data-ft="opp" data-d="1" aria-label="ふやす">＋</button></div></div>
+ <div class="editbar" id="editBar" hidden><span id="editTxt"></span><button id="editCancel" data-i18n="html.editCancel.1">やめる</button></div>
+ <div class="grp" id="gVt" hidden><b data-i18n-html="html.gVt.1">動画の時間 <small>空欄のままでもかまいません</small></b><div class="vtw"><label><span data-i18n="html.gVt.2">ポイント開始</span><input id="vsIn" inputmode="numeric" autocomplete="off" placeholder="例：330" data-i18n-ph="html.vsIn.1"></label><label><span data-i18n="html.gVt.3">ポイント終了</span><input id="vtIn" inputmode="numeric" autocomplete="off" placeholder="例：343 → 3:43" data-i18n-ph="html.vtIn.1"></label></div><p class="muted" id="vtHint"></p></div>
+ <div class="grp" id="gSv"><b id="svTitle" data-i18n="html.svTitle.1">① サーブ</b>
+  <div class="srow"><span data-i18n="html.gSv.1">1本目</span><div class="chips" data-k="f1"><button class="chip" data-v="in" data-i18n="html.gSv.2">入った</button><button class="chip" data-v="out" data-i18n="html.gSv.3">ミス</button><button class="chip ace" data-v="ace" data-i18n="html.gSv.4">サービスエース</button></div><div class="chips adv-i" data-k="st1"><button class="chip" data-v="over" data-i18n="html.gSv.5">上から</button><button class="chip" data-v="under" data-i18n-html="html.gSv.6">下から<small>カット</small></button></div></div></div>
+ <div class="grp" id="gSf1" hidden><b data-i18n-html="html.gSf1.1">1本目のミス <small>どうミスした？</small></b><div class="chips" data-k="sf1"><button class="chip" data-v="net" data-i18n="html.gSf1.2">ネット</button><button class="chip" data-v="long" data-i18n="html.gSf1.3">オーバー</button><button class="chip" data-v="side" data-i18n="html.gSf1.4">サイドアウト</button><button class="chip" data-v="center" data-i18n="html.gSf1.5">センター側アウト</button><button class="chip" data-v="other" data-i18n="html.gSf1.6">その他</button></div></div>
+ <div class="grp" id="gS2" hidden><div class="srow"><span data-i18n="html.gS2.1">2本目</span><div class="chips" data-k="f2"><button class="chip" data-v="in" data-i18n="html.gSv.2">入った</button><button class="chip df" data-v="out" data-i18n-html="html.gS2.2">ミス<small>ダブルフォルト</small></button><button class="chip ace" data-v="ace" data-i18n="html.gSv.4">サービスエース</button></div><div class="chips adv-i" data-k="st2"><button class="chip" data-v="over" data-i18n="html.gSv.5">上から</button><button class="chip" data-v="under" data-i18n-html="html.gSv.6">下から<small>カット</small></button></div></div></div>
+ <div class="grp" id="gSf2" hidden><b data-i18n="html.gSf2.1">2本目のミス</b><div class="chips" data-k="sf2"><button class="chip" data-v="net" data-i18n="html.gSf1.2">ネット</button><button class="chip" data-v="long" data-i18n="html.gSf1.3">オーバー</button><button class="chip" data-v="side" data-i18n="html.gSf1.4">サイドアウト</button><button class="chip" data-v="center" data-i18n="html.gSf1.5">センター側アウト</button><button class="chip" data-v="other" data-i18n="html.gSf1.6">その他</button></div></div>
+ <div class="grp adv" id="gSvc"><b data-i18n="html.gSvc.1">サーブのコース</b><div class="chips" data-k="svc"><button class="chip" data-v="center" data-i18n-html="html.gSvc.2">センター<small>真ん中</small></button><button class="chip" data-v="body" data-i18n-html="html.gSvc.3">ボディ<small>体の正面</small></button><button class="chip" data-v="wide" data-i18n-html="html.gSvc.4">ワイド<small>外側</small></button></div></div>
+ <div class="grp" id="gRa" hidden><b data-i18n-html="html.gRa.1">レシーブ <small>レシーブで決まったときだけ</small></b><div class="chips" data-k="ra"><button class="chip ace" data-v="1" data-i18n-html="html.gRa.2">レシーブエース<small>レシーブで決めた</small></button><button class="chip" data-v="miss" data-i18n-html="html.gRa.3">レシーブミス<small>レシーブがネット・アウト</small></button></div></div>
+ <div class="grp adv" id="gRcv"><b id="rcvTitle" data-i18n="html.rcvTitle.1">② レシーブのコース</b><div class="chips" data-k="rcv"><button class="chip" data-v="bf" data-i18n-html="html.gRcv.1">後衛フォア<small>相手後衛のフォア側</small></button><button class="chip" data-v="bb" data-i18n-html="html.gRcv.2">後衛バック<small>相手後衛のバック側</small></button><button class="chip" data-v="ff" data-i18n-html="html.gRcv.3">前衛フォア<small>相手前衛のフォア側</small></button><button class="chip" data-v="fb" data-i18n-html="html.gRcv.4">前衛バック<small>相手前衛のバック側</small></button><button class="chip" data-v="atk" data-i18n-html="html.gRcv.5">前衛アタック<small>前衛の体をねらう</small></button><button class="chip" data-v="lob" data-i18n-html="html.gRcv.6">前衛越えロブ<small>前衛の頭の上をこす</small></button><button class="chip" data-v="clob" data-i18n-html="html.gRcv.7">センターロブ<small>2人の間の上をこす</small></button><button class="chip" data-v="tb" data-i18n="html.gRcv.8">後衛側ツイスト</button><button class="chip" data-v="tc" data-i18n="html.gRcv.9">センターツイスト</button><button class="chip" data-v="tf" data-i18n="html.gRcv.10">前衛側ツイスト</button></div></div>
+ <div class="grp" id="gAct"><b data-i18n="html.gAct.1">③ 最後に打った人</b><div class="chips" data-k="act" id="actChips"></div></div>
+ <div class="grp" id="gRes"><b data-i18n="html.gRes.1">④ 結果</b><div class="chips" data-k="how">
+  <button class="chip" data-v="nice" data-i18n-html="html.gRes.2">決め球<small>相手が取れない球</small></button>
+  <button class="chip" data-v="miss" data-i18n-html="html.gRes.3">ミス<small>ネットやアウト</small></button></div>
+  <div class="chips" id="howS" hidden><button class="chip" data-v="nice" data-i18n-html="html.gRes.2">決め球<small>相手が取れない球</small></button><button class="chip" data-v="unforced" data-i18n-html="html.howS.1">凡ミス<small>余裕のある球でのミス</small></button><button class="chip" data-v="forced" data-i18n-html="html.howS.2">打たされたミス<small>強い球・厳しいコースで崩された</small></button></div></div>
+ <div class="grp" id="gMiss" hidden><b data-i18n-html="html.gMiss.1">ミスの種類 <small>左右は打った人から見て</small></b><div class="chips" data-k="miss">
+  <button class="chip" data-v="net" data-i18n="html.gSf1.2">ネット</button><button class="chip" data-v="left" data-i18n="html.gMiss.2">左サイドアウト</button><button class="chip" data-v="long" data-i18n-html="html.gMiss.3">バックアウト<small>うしろに出た</small></button><button class="chip" data-v="right" data-i18n="html.gMiss.4">右サイドアウト</button><button class="chip" data-v="other" data-i18n="html.gSf1.6">その他</button></div>
+  <div class="chips" data-k="lure" style="margin-top:8px"><button class="chip lure" data-v="1" data-i18n-html="html.gMiss.5">前衛の動きで誘ったミス<small>ポーチに出るふり・フェイントなど</small></button></div></div>
+ <div class="grp" id="gOmi" hidden><b data-i18n-html="html.gOmi.1">お見合い・センター <small>あてはまるときだけ</small></b><div class="chips" data-k="omi"><button class="chip" data-v="1" data-i18n-html="html.gOmi.2">お見合い・センターの失点<small>2人の間を抜かれた／どちらも取らなかった</small></button></div></div>
+ <div class="grp" id="gShot"><b data-i18n="html.gShot.1">⑤ 打ち方</b><div class="chips" data-k="shot">
+  <button class="chip" data-v="stk" data-i18n-html="html.gShot.2">ストローク<small>バウンド後に打つ</small></button>
+  <button class="chip" data-v="volley" data-i18n-html="html.gShot.3">ボレー<small>ノーバウンドで打つ</small></button>
+  <button class="chip" data-v="smash" data-i18n-html="html.gShot.4">スマッシュ<small>上から強く打つ</small></button></div></div>
+ <div class="grp" id="gStk" hidden><b data-i18n-html="html.gStk.1">ストロークの種類 <small>選ばなければシュート</small></b><div class="chips" data-k="stk"><button class="chip" data-v="stroke" data-i18n-html="html.gStk.2">シュート<small>速い打球</small></button><button class="chip" data-v="midlob" data-i18n-html="html.gStk.3">中ロブ<small>前衛の頭の上をこす</small></button><button class="chip" data-v="lob" data-i18n-html="html.gStk.4">ロブ<small>高く上げる</small></button></div></div>
+ <div class="grp adv" id="gVh" hidden><b data-i18n="html.gVh.1">ボレーの高さ</b><div class="chips" data-k="vh"><button class="chip" data-v="low" data-i18n-html="html.gVh.2">ローボレー<small>ひざより低い</small></button><button class="chip" data-v="mid" data-i18n-html="html.gVh.3">ボレー<small>腰〜胸の高さ</small></button><button class="chip" data-v="high" data-i18n-html="html.gVh.4">ハイボレー<small>肩より高い</small></button></div></div>
+ <div class="grp" id="gHand" hidden><b data-i18n-html="html.gHand.1">フォア・バック <small>どっちで打った？</small></b><div class="chips" data-k="hand"><button class="chip" data-v="fh" data-i18n="html.gHand.2">フォアハンド</button><button class="chip" data-v="bh" data-i18n="html.gHand.3">バックハンド</button></div></div>
+ <div class="grp adv" id="gRally"><b><span data-i18n="html.gRally.1">ラリーの数</span> <small id="rHint" data-i18n="html.rHint.1">サーブも1回と数える</small></b><div class="rally"><button id="rMinus" aria-label="へらす" data-i18n-aria="html.rMinus.1">−</button><output id="rN">—</output><button id="rPlus" aria-label="ふやす" data-i18n-aria="html.rPlus.1">＋</button><span id="rQuick" class="rq"></span></div></div>
+ <div class="grp adv" id="gFt"><b data-i18n-html="html.gFt.1">前衛がボレー・スマッシュで触った回数 <small>決まった球もふくむ</small></b>
+  <div class="ft"><span id="ftMeL"></span><button data-ft="me" data-d="-1" aria-label="へらす" data-i18n-aria="html.rMinus.1">−</button><output id="ftMe">0</output><button data-ft="me" data-d="1" aria-label="ふやす" data-i18n-aria="html.rPlus.1">＋</button></div>
+  <div class="ft"><span id="ftOppL"></span><button data-ft="opp" data-d="-1" aria-label="へらす" data-i18n-aria="html.rMinus.1">−</button><output id="ftOpp">0</output><button data-ft="opp" data-d="1" aria-label="ふやす" data-i18n-aria="html.rPlus.1">＋</button></div></div>
  <p class="muted" id="hint" style="margin:0"></p>
  <button class="lastpt" id="lastPt" hidden></button>
  <div class="win" id="winTwo"><button id="wMe"></button><button id="wOpp"></button></div>
  <div class="win one" id="winOne" hidden><button id="wGo"></button></div>
- <div class="row"><button id="undo">↶ 1つ戻す</button><span class="muted" id="ptCount"></span><button id="swapS" hidden>サーブの人を入れかえ</button><button id="swapR" hidden>レシーブの左右を入れかえ</button><button id="advBtn" aria-pressed="false">上級者モード</button><button id="endBtn">試合を終える</button><button id="infoBtn">試合の情報を直す</button><button id="newBtn">新しい試合</button></div>
+ <div class="row"><button id="undo" data-i18n="html.undo.1">↶ 1つ戻す</button><span class="muted" id="ptCount"></span><button id="swapS" hidden data-i18n="html.swapS.1">サーブの人を入れかえ</button><button id="swapR" hidden data-i18n="html.swapR.1">レシーブの左右を入れかえ</button><button id="advBtn" aria-pressed="false" data-i18n="html.advBtn.1">上級者モード</button><button id="endBtn" data-i18n="html.endBtn.1">試合を終える</button><button id="infoBtn" data-i18n="html.infoBtn.1">試合の情報を直す</button><button id="newBtn" data-i18n="html.newBtn.1">新しい試合</button></div>
 </section>
 <section class="panel wrap" id="endBox" hidden></section>
 <section class="wrap" id="infoBox" hidden></section>
 <section class="panel wrap" id="doneBox" hidden></section>
-<div class="toast" id="toast" hidden role="status"><span id="toastTxt"></span><button id="toastUndo">取り消す</button></div>
-<section class="wrap" id="ptBox" hidden><details id="ptDet"><summary id="ptSum">ポイント一覧（タップして修正）</summary><div class="ytbox" id="ytBox"><b>YouTube動画とつなぐ <small>自分たちでアップした動画</small></b><label>動画のURL<input id="ytU" type="url" inputmode="url" placeholder="https://youtu.be/…" autocomplete="off"></label><label>第1ポイントが終わった動画の時間（空欄のままでもかまいません）<input id="ytO" placeholder="例：1:23" autocomplete="off"></label><p class="muted" id="ytMsg">URLと時間を入れると、各ポイントに「▶」が出て、その場面の少し前から動画を開けます。記録した時刻から計算するので、数秒ずれることがあります。</p></div><ol id="ptList" class="pl"></ol></details></section>
+<div class="toast" id="toast" hidden role="status"><span id="toastTxt"></span><button id="toastUndo" data-i18n="html.toastUndo.1">取り消す</button></div>
+<section class="wrap" id="ptBox" hidden><details id="ptDet"><summary id="ptSum" data-i18n="html.ptSum.1">ポイント一覧（タップして修正）</summary><div class="ytbox" id="ytBox"><b data-i18n-html="html.ytBox.1">YouTube動画とつなぐ <small>自分たちでアップした動画</small></b><label><span data-i18n="html.ytBox.2">動画のURL</span><input id="ytU" type="url" inputmode="url" placeholder="https://youtu.be/…" autocomplete="off"></label><label><span data-i18n="html.ytBox.3">第1ポイントが終わった動画の時間（空欄のままでもかまいません）</span><input id="ytO" placeholder="例：1:23" autocomplete="off" data-i18n-ph="html.ytO.1"></label><p class="muted" id="ytMsg" data-i18n="html.ytMsg.1">URLと時間を入れると、各ポイントに「▶」が出て、その場面の少し前から動画を開けます。記録した時刻から計算するので、数秒ずれることがあります。</p></div><ol id="ptList" class="pl"></ol></details></section>
 
 <style>
 .setup{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px;margin:18px 0 28px}
@@ -187,39 +187,46 @@ nav button[aria-current=true]{background:var(--clay);color:#fff}
 </style>
 <section class="wrap" id="setupBox" hidden>
  <form class="setup" id="setup">
-  <h2>新しい試合をはじめる</h2>
-  <div class="lvs" role="group" aria-label="記録のくわしさ">
-   <button type="button" class="lvc" data-lv="0"><b>かんたん</b><span>得点した側と、サーブが入ったかだけ</span><small>1ポイント 約2秒・はじめての人に</small></button>
-   <button type="button" class="lvc" data-lv="1"><b>ふつう</b><span>だれが決めた・ミスした、打ち方まで</span><small>1ポイント 約5秒・ふだんの記録に</small></button>
-   <button type="button" class="lvc" data-lv="2"><b>上級</b><span>コース・ラリー数・陣形なども</span><small>1ポイント 約15秒・くわしく分析したい人に</small></button>
+  <h2 data-i18n="html.setup.1">新しい試合をはじめる</h2>
+  <div class="lvs" role="group" aria-label="記録のくわしさ" data-i18n-aria="html.setup.2">
+   <button type="button" class="lvc" data-lv="0"><b data-i18n="html.setup.3">かんたん</b><span data-i18n="html.setup.4">得点した側と、サーブが入ったかだけ</span><small data-i18n="html.setup.5">1ポイント 約2秒・はじめての人に</small></button>
+   <button type="button" class="lvc" data-lv="1"><b data-i18n="html.setup.6">ふつう</b><span data-i18n="html.setup.7">だれが決めた・ミスした、打ち方まで</span><small data-i18n="html.setup.8">1ポイント 約5秒・ふだんの記録に</small></button>
+   <button type="button" class="lvc" data-lv="2"><b data-i18n="html.setup.9">上級</b><span data-i18n="html.setup.10">コース・ラリー数・陣形なども</span><small data-i18n="html.setup.11">1ポイント 約15秒・くわしく分析したい人に</small></button>
   </div>
-  <div class="two"><label>試合の長さ<select id="sFmt"><option value="1n">1ゲームマッチ（4点先取）</option><option value="1">1ゲームマッチ（7点・ファイナルゲームのみ）</option><option value="3">3ゲームマッチ（2ゲーム先に取ったら勝ち）</option><option value="5">5ゲームマッチ（3ゲーム先に取ったら勝ち）</option><option value="7" selected>7ゲームマッチ（4ゲーム先に取ったら勝ち）</option><option value="9">9ゲームマッチ（5ゲーム先に取ったら勝ち）</option></select></label>
-  <label class="f4l" id="sF4L"><span><input type="checkbox" id="sF4"> ファイナルゲームを4ポイント先取にする（特別ルール）</span></label>
-  <label>種目<select id="sKind"><option value="d">ダブルス（2人ペア）</option><option value="s">シングルス（1人）</option></select></label></div>
-  <fieldset class="side lv1"><legend>自分たち</legend>
-   <div class="prow"><label>選手1の名前<input id="sP0" list="dlN" autocomplete="off" placeholder="例：山田"></label><label>所属（チーム・学校）<input id="sT0" list="dlT" autocomplete="off" placeholder="例：さくら中"></label><label class="dbl">ポジション<select id="sPos0"><option value="back">後衛</option><option value="front">前衛</option></select></label></div>
-   <label class="gst"><input type="checkbox" id="sPG0"> ゲスト（選手タブに記録を残さない）</label>
-   <div class="prow dbl"><label>選手2の名前<input id="sP1" list="dlN" autocomplete="off" placeholder="例：佐藤"></label><label>所属（チーム・学校）<input id="sT1" list="dlT" autocomplete="off"></label><label>ポジション<select id="sPos1"><option value="front">前衛</option><option value="back">後衛</option></select></label></div>
-   <label class="gst dbl"><input type="checkbox" id="sPG1"> ゲスト（選手タブに記録を残さない）</label>
-   <div class="two dbl"><label>ペアで先にサーブを打つ人<select id="sFs"><option value="0">選手1</option><option value="1">選手2</option></select></label><label>右サイドでレシーブする人<select id="sRr"><option value="0">選手1</option><option value="1">選手2</option></select></label></div>
+  <div class="two"><label><span data-i18n="html.setup.12">試合の長さ</span><select id="sFmt"><option value="1n" data-i18n="html.sFmt.1">1ゲームマッチ（4点先取）</option><option value="1" data-i18n="html.sFmt.2">1ゲームマッチ（7点・ファイナルゲームのみ）</option><option value="3" data-i18n="html.sFmt.3">3ゲームマッチ（2ゲーム先に取ったら勝ち）</option><option value="5" data-i18n="html.sFmt.4">5ゲームマッチ（3ゲーム先に取ったら勝ち）</option><option value="7" selected data-i18n="html.sFmt.5">7ゲームマッチ（4ゲーム先に取ったら勝ち）</option><option value="9" data-i18n="html.sFmt.6">9ゲームマッチ（5ゲーム先に取ったら勝ち）</option></select></label>
+  <label class="f4l" id="sF4L"><span><input type="checkbox" id="sF4"> <span data-i18n="html.sF4L.1">ファイナルゲームを4ポイント先取にする（特別ルール）</span></span></label>
+  <label><span data-i18n="html.setup.13">種目</span><select id="sKind"><option value="d" data-i18n="html.sKind.1">ダブルス（2人ペア）</option><option value="s" data-i18n="html.sKind.2">シングルス（1人）</option></select></label></div>
+  <fieldset class="side lv1"><legend data-i18n="html.setup.14">自分たち</legend>
+   <div class="prow"><label><span data-i18n="html.setup.15">選手1の名前</span><input id="sP0" list="dlN" autocomplete="off" placeholder="例：山田" data-i18n-ph="html.sP0.1"></label><label><span data-i18n="html.setup.16">所属（チーム・学校）</span><input id="sT0" list="dlT" autocomplete="off" placeholder="例：さくら中" data-i18n-ph="html.sT0.1"></label><label class="dbl"><span data-i18n="html.setup.17">ポジション</span><select id="sPos0"><option value="back" data-i18n="html.sPos0.1">後衛</option><option value="front" data-i18n="html.sPos0.2">前衛</option></select></label></div>
+   <label class="gst"><input type="checkbox" id="sPG0"> <span data-i18n="html.setup.18">ゲスト（選手タブに記録を残さない）</span></label>
+   <div class="prow dbl"><label><span data-i18n="html.setup.19">選手2の名前</span><input id="sP1" list="dlN" autocomplete="off" placeholder="例：佐藤" data-i18n-ph="html.sP1.1"></label><label><span data-i18n="html.setup.16">所属（チーム・学校）</span><input id="sT1" list="dlT" autocomplete="off"></label><label><span data-i18n="html.setup.17">ポジション</span><select id="sPos1"><option value="front" data-i18n="html.sPos0.2">前衛</option><option value="back" data-i18n="html.sPos0.1">後衛</option></select></label></div>
+   <label class="gst dbl"><input type="checkbox" id="sPG1"> <span data-i18n="html.setup.18">ゲスト（選手タブに記録を残さない）</span></label>
+   <div class="two dbl"><label><span data-i18n="html.setup.20">ペアで先にサーブを打つ人</span><select id="sFs"><option value="0" data-i18n="html.sFs.1">選手1</option><option value="1" data-i18n="html.sFs.2">選手2</option></select></label><label><span data-i18n="html.setup.21">右サイドでレシーブする人</span><select id="sRr"><option value="0" data-i18n="html.sFs.1">選手1</option><option value="1" data-i18n="html.sFs.2">選手2</option></select></label></div>
   </fieldset>
-  <fieldset class="side opp lv1"><legend>相手</legend>
-   <div class="prow"><label>選手1の名前<input id="sO0" list="dlN" autocomplete="off" placeholder="例：青葉A"></label><label>所属（チーム・学校）<input id="sOT0" list="dlT" autocomplete="off" placeholder="例：青葉中"></label><label class="dbl">ポジション<select id="sOPos0"><option value="back">後衛</option><option value="front">前衛</option></select></label></div>
-   <label class="gst"><input type="checkbox" id="sOG0"> ゲスト（選手タブに記録を残さない）</label>
-   <div class="prow dbl"><label>選手2の名前<input id="sO1" list="dlN" autocomplete="off" placeholder="例：青葉B"></label><label>所属（チーム・学校）<input id="sOT1" list="dlT" autocomplete="off"></label><label>ポジション<select id="sOPos1"><option value="front">前衛</option><option value="back">後衛</option></select></label></div>
-   <label class="gst dbl"><input type="checkbox" id="sOG1"> ゲスト（選手タブに記録を残さない）</label>
-   <div class="two dbl"><label>相手で先にサーブを打つ人<select id="sOfs"><option value="0">選手1</option><option value="1">選手2</option></select></label><label>相手の右サイドでレシーブする人<select id="sOrr"><option value="0">選手1</option><option value="1">選手2</option></select></label></div>
+  <fieldset class="side opp lv1"><legend data-i18n="html.setup.22">相手</legend>
+   <div class="prow"><label><span data-i18n="html.setup.15">選手1の名前</span><input id="sO0" list="dlN" autocomplete="off" placeholder="例：青葉A" data-i18n-ph="html.sO0.1"></label><label><span data-i18n="html.setup.16">所属（チーム・学校）</span><input id="sOT0" list="dlT" autocomplete="off" placeholder="例：青葉中" data-i18n-ph="html.sOT0.1"></label><label class="dbl"><span data-i18n="html.setup.17">ポジション</span><select id="sOPos0"><option value="back" data-i18n="html.sPos0.1">後衛</option><option value="front" data-i18n="html.sPos0.2">前衛</option></select></label></div>
+   <label class="gst"><input type="checkbox" id="sOG0"> <span data-i18n="html.setup.18">ゲスト（選手タブに記録を残さない）</span></label>
+   <div class="prow dbl"><label><span data-i18n="html.setup.19">選手2の名前</span><input id="sO1" list="dlN" autocomplete="off" placeholder="例：青葉B" data-i18n-ph="html.sO1.1"></label><label><span data-i18n="html.setup.16">所属（チーム・学校）</span><input id="sOT1" list="dlT" autocomplete="off"></label><label><span data-i18n="html.setup.17">ポジション</span><select id="sOPos1"><option value="front" data-i18n="html.sPos0.2">前衛</option><option value="back" data-i18n="html.sPos0.1">後衛</option></select></label></div>
+   <label class="gst dbl"><input type="checkbox" id="sOG1"> <span data-i18n="html.setup.18">ゲスト（選手タブに記録を残さない）</span></label>
+   <div class="two dbl"><label><span data-i18n="html.setup.23">相手で先にサーブを打つ人</span><select id="sOfs"><option value="0" data-i18n="html.sFs.1">選手1</option><option value="1" data-i18n="html.sFs.2">選手2</option></select></label><label><span data-i18n="html.setup.24">相手の右サイドでレシーブする人</span><select id="sOrr"><option value="0" data-i18n="html.sFs.1">選手1</option><option value="1" data-i18n="html.sFs.2">選手2</option></select></label></div>
   </fieldset>
   <datalist id="dlN"></datalist><datalist id="dlT"></datalist>
-  <p class="muted lv1" style="margin:0">選手は「名前＋所属」で区別して、選手ごとの成績を残します。前に入力した選手は候補に出て、所属とポジションも自動で入ります。名前が空欄の選手は、その試合だけの記録になります。順番がちがったら、試合中に「入れかえ」ボタンで直せます。</p>
-  <div class="two"><label>試合日<input id="sDay" type="date"></label><label class="lv1">大会名・練習名<input id="sEvt" placeholder="例：新人戦 2回戦"></label></div>
-  <div class="two"><label>最初にサーブするのは<select id="sFirst"><option value="me">自分たち</option><option value="opp">相手</option></select></label></div>
-  <select id="sMode" hidden><option value="0" selected>かんたん</option><option value="1">ふつう</option><option value="2">上級</option></select>
-  <div class="two" id="sFmRow" hidden><label>自分たちの基本陣形<select id="sFmMe"><option value="gankou">雁行陣（前衛＋後衛）</option><option value="dback">ダブル後衛</option><option value="dfront">ダブル前衛</option></select></label><label>相手の基本陣形<select id="sFmOpp"><option value="gankou">雁行陣（前衛＋後衛）</option><option value="dback">ダブル後衛</option><option value="dfront">ダブル前衛</option></select></label></div>
+  <p class="muted lv1" id="rsLink" style="margin:0" hidden></p>
+  <details class="roster lv1" id="rsBox"><summary><span data-i18n="html.rsBox.1">選手名簿（選手ノート）</span><span id="rsStat"></span></summary>
+   <p class="muted" style="margin:6px 0" data-i18n="html.rsBox.2">選手ノートのバックアップ欄で「スコアノート用の名簿をコピー」を押し、ここに貼りつけて読みこみます。名簿の選手は名前の候補に出て、選んだ選手には名簿の選手IDが入ります。名簿にない選手は、名前だけで記録します。</p>
+   <textarea id="rsText" rows="3" placeholder="ここに名簿を貼りつける" aria-label="名簿を貼りつける欄" data-i18n-aria="html.rsText.2" data-i18n-ph="html.rsText.1"></textarea>
+   <div class="bk rsBtns"><button type="button" id="rsLoad" data-i18n="html.rsLoad.1">貼りつけた名簿を読みこむ</button><label class="bkL"><span data-i18n="html.rsBox.3">ファイルから読みこむ</span><input type="file" id="rsFile" accept=".json,application/json,text/plain" hidden></label><button type="button" id="rsClear" hidden data-i18n="html.rsClear.1">名簿を外す</button></div>
+   <p class="muted" id="rsMsg" role="status" style="margin:6px 0 0"></p>
+  </details>
+  <p class="muted lv1" style="margin:0" data-i18n="html.setup.25">選手は「名前＋所属」で区別して、選手ごとの成績を残します。前に入力した選手は候補に出て、所属とポジションも自動で入ります。名前が空欄の選手は、その試合だけの記録になります。順番がちがったら、試合中に「入れかえ」ボタンで直せます。</p>
+  <div class="two"><label><span data-i18n="html.setup.26">試合日</span><input id="sDay" type="date"></label><label class="lv1"><span data-i18n="html.setup.27">大会名・練習名</span><input id="sEvt" placeholder="例：新人戦 2回戦" data-i18n-ph="html.sEvt.1"></label></div>
+  <div class="two"><label><span data-i18n="html.setup.28">最初にサーブするのは</span><select id="sFirst"><option value="me" data-i18n="html.setup.14">自分たち</option><option value="opp" data-i18n="html.setup.22">相手</option></select></label></div>
+  <select id="sMode" hidden><option value="0" selected data-i18n="html.setup.3">かんたん</option><option value="1" data-i18n="html.setup.6">ふつう</option><option value="2" data-i18n="html.setup.9">上級</option></select>
+  <div class="two" id="sFmRow" hidden><label><span data-i18n="html.sFmRow.1">自分たちの基本陣形</span><select id="sFmMe"><option value="gankou" data-i18n="html.sFmMe.1">雁行陣（前衛＋後衛）</option><option value="dback" data-i18n="html.sFmMe.2">ダブル後衛</option><option value="dfront" data-i18n="html.sFmMe.3">ダブル前衛</option></select></label><label><span data-i18n="html.sFmRow.2">相手の基本陣形</span><select id="sFmOpp"><option value="gankou" data-i18n="html.sFmMe.1">雁行陣（前衛＋後衛）</option><option value="dback" data-i18n="html.sFmMe.2">ダブル後衛</option><option value="dfront" data-i18n="html.sFmMe.3">ダブル前衛</option></select></label></div>
   <div id="prevAct" class="lv1"></div>
-  <label class="lv1">今日の目標（Plan）<textarea id="sGoal" rows="2" placeholder="例：1本目のサーブを7割入れる"></textarea></label>
-  <label>YouTube動画のURL <small>動画を見ながら記録する場合に入力（あとからでも入力できます）</small><input id="sYt" type="url" inputmode="url" autocomplete="off" placeholder="https://youtu.be/…"></label>
-  <div class="row"><button type="button" id="cancelSetup">やめる</button><button class="btnP" type="submit">試合開始</button></div>
+  <label class="lv1"><span data-i18n="html.setup.29">今日の目標（Plan）</span><textarea id="sGoal" rows="2" placeholder="例：1本目のサーブを7割入れる" data-i18n-ph="html.sGoal.1"></textarea></label>
+  <label><span data-i18n="html.setup.30">YouTube動画のURL</span> <small data-i18n="html.setup.31">動画を見ながら記録する場合に入力（あとからでも入力できます）</small><input id="sYt" type="url" inputmode="url" autocomplete="off" placeholder="https://youtu.be/…"></label>
+  <div class="row"><button type="button" id="cancelSetup" data-i18n="html.editCancel.1">やめる</button><button class="btnP" type="submit" data-i18n="html.setup.32">試合開始</button></div>
  </form>
 </section>
 </main>
@@ -284,43 +291,45 @@ footer summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align
 dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:6px 12px;font-size:15px}dt{font-weight:700}dd{margin:0}
 @media(max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:6px}}
 </style>
-<footer class="wrap"><details><summary>ことばの説明（用語集）</summary><dl>
-<dt>前衛（ぜんえい）</dt><dd>ネットの近くにいて、ボレーやスマッシュで決める人。</dd>
-<dt>後衛（こうえい）</dt><dd>コートのうしろで、ストロークで長く打ち合う人。</dd>
-<dt>ダブルフォルト</dt><dd>サーブを2本ともミスすること。相手の得点になる。</dd>
-<dt>デュース</dt><dd>3-3（ファイナルゲームは6-6）で並ぶこと。ここからは2点差をつけたほうがゲームを取る。</dd>
-<dt>アドバンテージ</dt><dd>デュースのあと1点リードしている状態。もう1点取ればゲーム。</dd>
-<dt>ファイナルゲーム</dt><dd>ゲーム数が並んで最後の1ゲームになったとき。7点先取（6-6からは2点差）で、サーブは2本ずつ交代。</dd>
-<dt>決め球</dt><dd>相手が取れない、自分から決めた球（決定打）。</dd>
-<dt>ストローク / ボレー</dt><dd>ストロークはバウンドしてから打つ球（シュート・中ロブ・ロブ）、ボレーはノーバウンドで打つ球。</dd><dt>シュート</dt><dd>ストロークのうち、ネットすれすれに速く打つ球。</dd>
-<dt>ロブ / スマッシュ</dt><dd>ロブは高く上げる球、スマッシュは高い球を上から強く打ち込む球。</dd>
-<dt>中ロブ（ちゅうロブ）</dt><dd>ロブより低く速い山なりの球。相手前衛の頭の上をこえるくらいの高さで打つ。</dd>
-<dt>雁行陣（がんこうじん）</dt><dd>前衛1人・後衛1人の、いちばん基本の並び方。上級者モードでは、試合ごとの基本陣形として記録します。</dd>
-<dt>ダブル後衛 / ダブル前衛</dt><dd>2人ともうしろにいる陣形 / 2人ともネットの近くにいる陣形。</dd>
-<dt>ローボレー / ボレー / ハイボレー</dt><dd>ひざより低い球 / 腰から胸くらいの球 / 肩より高い球を打つボレー。</dd>
-<dt>サイドアウト / バックアウト</dt><dd>コートの横の線の外 / うしろの線の外に出るミス。左右は打った人から見た向き。</dd>
-<dt>サーブのコース</dt><dd>センターは真ん中、ワイドは外側、ボディは相手の体の正面をねらう。</dd>
-<dt>前衛アタック</dt><dd>相手前衛の体をねらって強く打つレシーブ。</dd>
-<dt>前衛越えロブ</dt><dd>相手前衛の頭の上をこえるように上げるレシーブ。</dd>
-<dt>ツイスト</dt><dd>横回転をかけて短く落とし、はねる向きを変えるレシーブ。後衛側・センター・前衛側のどこに落としたかで記録します。</dd>
-<dt>センターロブ</dt><dd>相手の2人の間（コートの真ん中）の上をこえるように上げるロブ。</dd>
-<dt>前衛の動きで誘ったミス</dt><dd>前衛がポーチに出るふりやフェイントで相手をあせらせ、ミスさせたポイント。前衛の働きとして数える。</dd>
-<dt>フットフォルト</dt><dd>サーブを打つときにベースラインをふむなどの反則。</dd>
-<dt>3球目以内の得点率</dt><dd>ファーストサーブが入ったポイントのうち、サーバー側の2打目（3球目）までに得点した割合。相手のミスもふくむ。ファーストサーブの攻撃力の目安。</dd>
-<dt>4球目以内に決められた率</dt><dd>セカンドサーブが入ったポイントのうち、レシーバー側の2打目（4球目）までに相手の決め球で失点した割合。低いほど、セカンドで主導権を渡していない。</dd>
-<dt>サーブ有効率 / レシーブ有効率</dt><dd>自分たちのサーブのとき3本以内、相手のサーブのとき4本以内でラリーが終わって得点した割合。サーブ・レシーブからの攻めが効いているかの目安。</dd>
-<dt>上から / 下から（カット）</dt><dd>サーブの打ち方。上からはオーバーハンドで打つサーブ、下からは下から切るように打つカットサーブ。</dd>
-<dt>右サイド / 左サイド</dt><dd>サーブを打つ位置。各ゲームの1・3・5…本目は右サイド、2・4・6…本目は左サイドから打つ。だれがどちらでレシーブするかはペアによってちがうので、位置で分けて集計する。</dd>
-<dt>凡ミス / 打たされたミス（シングルス）</dt><dd>シングルスでは、結果を「決め球」「凡ミス」「打たされたミス」の3つから選ぶ。走らされた・体の正面に強く来たなど、相手に崩されたミスは「打たされたミス」。余裕をもって構えて打ったのにミスしたら「凡ミス」。ダブルスは「決め球」「ミス」の2つ。</dd> <dt>お見合い</dt><dd>2人の間（センター）に来たボールを、どちらが取るか迷って取れなかったり、間を抜かれたりする失点。ペアの声かけと役割分担の目安。</dd>
-<dt>ラリーの数</dt><dd>そのポイントで、両方あわせて何回打ったか。サーブも1回と数える。</dd>
-</dl><p class="muted">記録はこの端末に保存され、クラウドが使えるときはクラウドにも保存されます。機種変更の前には「試合一覧」からバックアップを保存しておくと安心です。</p></details></footer>
+<footer class="wrap"><details><summary data-i18n="html.page.6">ことばの説明（用語集）</summary><dl>
+<dt data-i18n="html.page.7">前衛（ぜんえい）</dt><dd data-i18n="html.page.8">ネットの近くにいて、ボレーやスマッシュで決める人。</dd>
+<dt data-i18n="html.page.9">後衛（こうえい）</dt><dd data-i18n="html.page.10">コートのうしろで、ストロークで長く打ち合う人。</dd>
+<dt data-i18n="html.page.11">ダブルフォルト</dt><dd data-i18n="html.page.12">サーブを2本ともミスすること。相手の得点になる。</dd>
+<dt data-i18n="html.page.13">デュース</dt><dd data-i18n="html.page.14">3-3（ファイナルゲームは6-6）で並ぶこと。ここからは2点差をつけたほうがゲームを取る。</dd>
+<dt data-i18n="html.page.15">アドバンテージ</dt><dd data-i18n="html.page.16">デュースのあと1点リードしている状態。もう1点取ればゲーム。</dd>
+<dt data-i18n="html.page.17">ファイナルゲーム</dt><dd data-i18n="html.page.18">ゲーム数が並んで最後の1ゲームになったとき。7点先取（6-6からは2点差）で、サーブは2本ずつ交代。</dd>
+<dt data-i18n="html.page.19">決め球</dt><dd data-i18n="html.page.20">相手が取れない、自分から決めた球（決定打）。</dd>
+<dt data-i18n="html.page.21">ストローク / ボレー</dt><dd data-i18n="html.page.22">ストロークはバウンドしてから打つ球（シュート・中ロブ・ロブ）、ボレーはノーバウンドで打つ球。</dd><dt data-i18n="html.page.23">シュート</dt><dd data-i18n="html.page.24">ストロークのうち、ネットすれすれに速く打つ球。</dd>
+<dt data-i18n="html.page.25">ロブ / スマッシュ</dt><dd data-i18n="html.page.26">ロブは高く上げる球、スマッシュは高い球を上から強く打ち込む球。</dd>
+<dt data-i18n="html.page.27">中ロブ（ちゅうロブ）</dt><dd data-i18n="html.page.28">ロブより低く速い山なりの球。相手前衛の頭の上をこえるくらいの高さで打つ。</dd>
+<dt data-i18n="html.page.29">雁行陣（がんこうじん）</dt><dd data-i18n="html.page.30">前衛1人・後衛1人の、いちばん基本の並び方。上級者モードでは、試合ごとの基本陣形として記録します。</dd>
+<dt data-i18n="html.page.31">ダブル後衛 / ダブル前衛</dt><dd data-i18n="html.page.32">2人ともうしろにいる陣形 / 2人ともネットの近くにいる陣形。</dd>
+<dt data-i18n="html.page.33">ローボレー / ボレー / ハイボレー</dt><dd data-i18n="html.page.34">ひざより低い球 / 腰から胸くらいの球 / 肩より高い球を打つボレー。</dd>
+<dt data-i18n="html.page.35">サイドアウト / バックアウト</dt><dd data-i18n="html.page.36">コートの横の線の外 / うしろの線の外に出るミス。左右は打った人から見た向き。</dd>
+<dt data-i18n="html.gSvc.1">サーブのコース</dt><dd data-i18n="html.page.37">センターは真ん中、ワイドは外側、ボディは相手の体の正面をねらう。</dd>
+<dt data-i18n="html.page.38">前衛アタック</dt><dd data-i18n="html.page.39">相手前衛の体をねらって強く打つレシーブ。</dd>
+<dt data-i18n="html.page.40">前衛越えロブ</dt><dd data-i18n="html.page.41">相手前衛の頭の上をこえるように上げるレシーブ。</dd>
+<dt data-i18n="html.page.42">ツイスト</dt><dd data-i18n="html.page.43">横回転をかけて短く落とし、はねる向きを変えるレシーブ。後衛側・センター・前衛側のどこに落としたかで記録します。</dd>
+<dt data-i18n="html.page.44">センターロブ</dt><dd data-i18n="html.page.45">相手の2人の間（コートの真ん中）の上をこえるように上げるロブ。</dd>
+<dt data-i18n="html.page.46">前衛の動きで誘ったミス</dt><dd data-i18n="html.page.47">前衛がポーチに出るふりやフェイントで相手をあせらせ、ミスさせたポイント。前衛の働きとして数える。</dd>
+<dt data-i18n="html.page.48">フットフォルト</dt><dd data-i18n="html.page.49">サーブを打つときにベースラインをふむなどの反則。</dd>
+<dt data-i18n="html.page.50">3球目以内の得点率</dt><dd data-i18n="html.page.51">ファーストサーブが入ったポイントのうち、サーバー側の2打目（3球目）までに得点した割合。相手のミスもふくむ。ファーストサーブの攻撃力の目安。</dd>
+<dt data-i18n="html.page.52">4球目以内に決められた率</dt><dd data-i18n="html.page.53">セカンドサーブが入ったポイントのうち、レシーバー側の2打目（4球目）までに相手の決め球で失点した割合。低いほど、セカンドで主導権を渡していない。</dd>
+<dt data-i18n="html.page.54">サーブ有効率 / レシーブ有効率</dt><dd data-i18n="html.page.55">自分たちのサーブのとき3本以内、相手のサーブのとき4本以内でラリーが終わって得点した割合。サーブ・レシーブからの攻めが効いているかの目安。</dd>
+<dt data-i18n="html.page.56">上から / 下から（カット）</dt><dd data-i18n="html.page.57">サーブの打ち方。上からはオーバーハンドで打つサーブ、下からは下から切るように打つカットサーブ。</dd>
+<dt data-i18n="html.page.58">右サイド / 左サイド</dt><dd data-i18n="html.page.59">サーブを打つ位置。各ゲームの1・3・5…本目は右サイド、2・4・6…本目は左サイドから打つ。だれがどちらでレシーブするかはペアによってちがうので、位置で分けて集計する。</dd>
+<dt data-i18n="html.page.60">凡ミス / 打たされたミス（シングルス）</dt><dd data-i18n="html.page.61">シングルスでは、結果を「決め球」「凡ミス」「打たされたミス」の3つから選ぶ。走らされた・体の正面に強く来たなど、相手に崩されたミスは「打たされたミス」。余裕をもって構えて打ったのにミスしたら「凡ミス」。ダブルスは「決め球」「ミス」の2つ。</dd> <dt data-i18n="html.page.62">お見合い</dt><dd data-i18n="html.page.63">2人の間（センター）に来たボールを、どちらが取るか迷って取れなかったり、間を抜かれたりする失点。ペアの声かけと役割分担の目安。</dd>
+<dt data-i18n="html.gRally.1">ラリーの数</dt><dd data-i18n="html.page.64">そのポイントで、両方あわせて何回打ったか。サーブも1回と数える。</dd>
+</dl><p class="muted" data-i18n="html.page.65">記録はこの端末に保存され、クラウドが使えるときはクラウドにも保存されます。機種変更の前には「試合一覧」からバックアップを保存しておくと安心です。</p></details></footer>
 
-<script src="js/core.js"></script>
-<script src="js/words.js"></script>
-<script src="js/rules.js"></script>
-<script src="js/analysis.js"></script>
-<script src="js/store.js"></script>
-<script src="js/ui.js"></script>
-<script src="js/main.js"></script>
+<script src="i18n.js?v=08682bd7"></script>
+<script src="js/core.js?v=08682bd7"></script>
+<script src="js/words.js?v=08682bd7"></script>
+<script src="js/rules.js?v=08682bd7"></script>
+<script src="js/analysis.js?v=08682bd7"></script>
+<script src="js/store.js?v=08682bd7"></script>
+<script src="js/roster.js?v=08682bd7"></script>
+<script src="js/ui.js?v=08682bd7"></script>
+<script src="js/main.js?v=08682bd7"></script>
 </body>
 </html>

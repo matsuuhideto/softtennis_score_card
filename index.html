@@ -50,6 +50,9 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid
 nav .wrap{display:flex;gap:6px;padding-block:8px}
 nav button{flex:1;border:0;background:transparent;font-weight:700}
 nav button[aria-current=true]{background:var(--clay);color:#fff}
+/* せまい画面：4つのタブを1行ずつに収める（余白をへらし、文字の長さに合わせて幅を分ける） */
+@media (max-width:560px){nav .wrap{gap:4px}nav button{flex:1 1 auto;padding-inline:4px;white-space:nowrap}}
+@media (max-width:350px){nav button{font-size:15px}}
 </style>
 <div class="wrap top"><h1 data-i18n-html="html.page.1"><i></i>ソフトテニス スコアノート</h1><div class="tr"><span id="sync" data-i18n="html.sync.1">この端末に保存</span><button id="themeBtn" data-keep></button><button id="modeBtn" data-keep></button><select id="langSel" data-keep></select></div></div>
 <nav><div class="wrap"><button data-tab="rec" aria-current="true" data-i18n="html.page.2">記録する</button><button data-tab="ana" data-i18n="html.page.3">ふりかえり</button><button data-tab="pl" data-i18n="html.page.4">選手</button><button data-tab="list" data-i18n="html.page.5">試合一覧</button></div></nav>
@@ -322,14 +325,14 @@ dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:6px 12px;font-size:1
 <dt data-i18n="html.gRally.1">ラリーの数</dt><dd data-i18n="html.page.64">そのポイントで、両方あわせて何回打ったか。サーブも1回と数える。</dd>
 </dl><p class="muted" data-i18n="html.page.65">記録はこの端末に保存され、クラウドが使えるときはクラウドにも保存されます。機種変更の前には「試合一覧」からバックアップを保存しておくと安心です。</p></details></footer>
 
-<script src="i18n.js?v=08682bd7"></script>
-<script src="js/core.js?v=08682bd7"></script>
-<script src="js/words.js?v=08682bd7"></script>
-<script src="js/rules.js?v=08682bd7"></script>
-<script src="js/analysis.js?v=08682bd7"></script>
-<script src="js/store.js?v=08682bd7"></script>
-<script src="js/roster.js?v=08682bd7"></script>
-<script src="js/ui.js?v=08682bd7"></script>
-<script src="js/main.js?v=08682bd7"></script>
+<script src="i18n.js?v=742e53d9"></script>
+<script src="js/core.js?v=742e53d9"></script>
+<script src="js/words.js?v=742e53d9"></script>
+<script src="js/rules.js?v=742e53d9"></script>
+<script src="js/analysis.js?v=742e53d9"></script>
+<script src="js/store.js?v=742e53d9"></script>
+<script src="js/roster.js?v=742e53d9"></script>
+<script src="js/ui.js?v=742e53d9"></script>
+<script src="js/main.js?v=742e53d9"></script>
 </body>
 </html>

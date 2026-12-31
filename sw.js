@@ -1,8 +1,8 @@
 /* ソフトテニス スコアノート - Service Worker
    VERSION の末尾とファイルの一覧は、build-pwa-score.sh が自動で入れる（手で変えない） */
-const VERSION = 'stn-app-v66-802ffcfa';
+const VERSION = 'stn-app-v66-328dfeb6';
 const FONTS = 'stn-fonts';
-const SHELL = ['./', './index.html', './i18n.js?v=802ffcfa', './js/core.js?v=802ffcfa', './js/words.js?v=802ffcfa', './js/rules.js?v=802ffcfa', './js/analysis.js?v=802ffcfa', './js/store.js?v=802ffcfa', './js/roster.js?v=802ffcfa', './js/ui.js?v=802ffcfa', './js/main.js?v=802ffcfa', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
+const SHELL = ['./', './index.html', './i18n.js?v=328dfeb6', './js/core.js?v=328dfeb6', './js/words.js?v=328dfeb6', './js/rules.js?v=328dfeb6', './js/analysis.js?v=328dfeb6', './js/store.js?v=328dfeb6', './js/roster.js?v=328dfeb6', './js/ui.js?v=328dfeb6', './js/main.js?v=328dfeb6', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 // 1組の全ファイルがそろったときだけ、新しい版に切りかえる（新旧のファイルを混ぜない）
 self.addEventListener('install', e => {

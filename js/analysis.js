@@ -112,21 +112,21 @@ function actCheck(prev,cur){if(!prev||!prev.next)return null;const a=metricOf(pr
  const d=Math.round((b.v-a.v)*10)/10,better=a.lower?d<0:d>0;return{t:T('goal.change',{0:prev.next,1:a.l,2:a.v+a.u,3:b.v+b.u,4:d===0?T('ana.43'):better?T('ana.44'):T('ana.45')}),ok:d===0?null:better}}
 function rcvSplit(arr,v){const a=arr.filter(p=>p.srv==='opp'&&p.sv===v),L=a.filter(p=>p.w==='opp'),W=a.filter(p=>p.w==='me'),ours=p=>p.actor&&p.actor[0]==='p',theirs=p=>p.actor&&p.actor[0]==='o';
  const ace=L.filter(p=>p.how==='nice'&&p.shot==='serve').length,rm=L.filter(p=>p.how==='miss'&&p.shot==='receive'&&ours(p)).length,rk=a.filter(p=>p.rally>0),k3=f=>L.filter(p=>p.rally===3&&p.how==='nice'&&theirs(p)&&f(p)).length;
- const cr=a.filter(p=>RCVA[p.rcv]);return{n:a.length,win:W.length,ace,rm,fail:ace+rm,ok:a.length-ace-rm,rk:rk.length,d3:k3(()=>true),f3:k3(p=>p.who==='front'),dbl:a.some(p=>p.who),ra:W.filter(p=>p.how==='nice'&&p.shot==='receive'&&ours(p)).length,cr:cr.length,bh:cr.filter(p=>p.rcv==='bb'||p.rcv==='fb').length,e4:rk.filter(p=>p.w==='me'&&p.rally<=4).length}}
+ const cr=a.filter(p=>RCVA[p.rcv]);return{n:a.length,win:W.length,ace,rm,fail:ace+rm,ok:a.length-ace-rm,rk:rk.length,r3:rk.filter(p=>p.rally>=3).length,d3:k3(()=>true),f3:k3(p=>p.who==='front'),dbl:a.some(p=>p.who),ra:W.filter(p=>p.how==='nice'&&p.shot==='receive'&&ours(p)).length,cr:cr.length,bh:cr.filter(p=>p.rcv==='bb'||p.rcv==='fb').length,e4:rk.filter(p=>p.w==='me'&&p.rally<=4).length}}
 function rcvTips(arr,TP){const A=rcvSplit(arr,1),B=rcvSplit(arr,2),F=T('ana.46'),S2=T('ana.47');
  if(A.n>=8){const fr=pct(A.fail,A.n);if(fr>=20)TP(3,'rf1',T('ana.48',{0:F,1:pct(A.ok,A.n),2:A.ok,3:A.n,4:A.ace,5:A.rm}))}
- if(A.rk>=8&&pct(A.d3,A.rk)>=15){/* 率は1つ。助言だけ、多く決められた方（前衛か、それ以外か）に合わせる */
-  const net=A.dbl&&A.f3*2>=A.d3;TP(net?3:2,'rf2',T(net?'ana.49':'ana.52',{0:F,1:pct(A.rk-A.d3,A.rk),2:A.rk-A.d3,3:A.rk}))}
+ if(A.r3>=8&&pct(A.d3,A.r3)>=15){/* 3球目まで進んだポイント（r3）だけで計算する。率は1つ。助言だけ、多く決められた方（前衛か、それ以外か）に合わせる */
+  const net=A.dbl&&A.f3*2>=A.d3;TP(net?3:2,'rf2',T(net?'ana.49':'ana.52',{0:F,1:pct(A.r3-A.d3,A.r3),2:A.r3-A.d3,3:A.r3}))}
  if(A.ra)TP(1,'',T('ana.53',{0:F,1:A.ra}));
  if(A.cr>=5&&A.bh/A.cr>=.2)TP(1,'',T('ana.54',{0:F,1:pct(A.bh,A.cr),2:A.bh,3:A.cr}));
- if(A.n>=5&&pct(A.fail,A.n)<=10&&(A.rk<5||pct(A.d3,A.rk)<=10))TP(1,'',T('ana.56',{0:F,1:pct(A.ok,A.n),2:A.rk>=5?T('ana.55',{0:pct(A.rk-A.d3,A.rk)}):''}));
+ if(A.n>=5&&pct(A.fail,A.n)<=10&&(A.r3<5||pct(A.d3,A.r3)<=10))TP(1,'',T('ana.56',{0:F,1:pct(A.ok,A.n),2:A.r3>=5?T('ana.55',{0:pct(A.r3-A.d3,A.r3)}):''}));
  if(B.rk>=5){const e=pct(B.e4,B.rk);if(e<25&&B.rk>=8)TP(3,'rs1',T('ana.57',{0:S2,1:e,2:B.e4,3:B.rk}));else if(e>=35)TP(1,'',T('ana.58',{0:S2,1:e,2:B.e4,3:B.rk}))}
  if(B.n>=8){const m=pct(B.rm,B.n),w=pct(B.win,B.n);if(m>=25)TP(2,'rs2',T('ana.59',{0:S2,1:m,2:B.rm,3:B.n}));
   if(B.rk<8&&w<45)TP(2,'rs3',T('ana.60',{0:S2,1:w,2:B.win,3:B.n}));
 }
  if(B.ra)TP(1,'',T('ana.61',{0:S2,1:B.ra}))}
 function rcvTable(arr){const A=rcvSplit(arr,1),B=rcvSplit(arr,2);if(!A.n&&!B.n)return'';const q=(a,b)=>b?pct(a,b)+'%<small class="muted"> '+a+'/'+b+'</small>':'—';
- const rows=[[T('ana.62'),x=>T('ui.139',{0:x.n})],[T('ana.63'),x=>q(x.win,x.n)],[T('ana.64'),x=>q(x.ok,x.n)],[T('ana.65'),x=>q(x.rk-x.d3,x.rk)],[T('ana.68'),x=>T('ui.139',{0:x.ra})],[T('ana.69'),x=>q(x.bh,x.cr)],[T('ana.70'),x=>q(x.e4,x.rk)]];
+ const rows=[[T('ana.62'),x=>T('ui.139',{0:x.n})],[T('ana.63'),x=>q(x.win,x.n)],[T('ana.64'),x=>q(x.ok,x.n)],[T('ana.65'),x=>q(x.r3-x.d3,x.r3)],[T('ana.68'),x=>T('ui.139',{0:x.ra})],[T('ana.69'),x=>q(x.bh,x.cr)],[T('ana.70'),x=>q(x.e4,x.rk)]];
  return T('ana.71',{0:rows.map(([l,g])=>'<tr><th>'+l+'</th><td>'+g(A)+'</td><td>'+g(B)+'</td></tr>').join('')})}
 const DUP=(((typeof window!=='undefined'&&window.I18N_MATCH)||{dup:[]}).dup).map(g=>g.map(x=>new RegExp(x)));
 function dedup(t){let o=t;DUP.forEach(g=>{const ix=x=>g.findIndex(r=>r.test(x.x));const hit=o.filter(x=>ix(x)>=0);if(hit.length<2)return;const best=Math.min(...hit.map(ix));o=o.filter(x=>{const i=ix(x);return i<0||i===best})});return o}

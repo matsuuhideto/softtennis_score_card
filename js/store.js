@@ -80,17 +80,26 @@ function fromV2(m){const w=JSON.parse(JSON.stringify(m));
 function ingest(x){return (x.sv||1)<4?fromV2(x):toWork(x)}
 
 const Store={
- remote:null,queue:new Map(),busy:false,timer:null,
+ remote:null,queue:new Map(),busy:false,timer:null,last:null,
  // 端末の保存データを読む。古い版（sv<4）の試合は、変換前のデータを控えてから作業用にそろえる
- loadLocal(){let raw={};try{const j=JSON.parse(localStorage.getItem(LS)||'{}');raw=j.m||{};curId=j.cur||null}catch(e){}
-  this.backup(Object.values(raw));M={};for(const id in raw){const x=raw[id];if(x&&x.id)try{M[x.id]=ingest(x)}catch(e){console.warn(T('store.3'),id,e)}}
+ loadLocal(){let raw={},s=null;const keep=()=>{if(s)try{localStorage.setItem(LS+'-broken',s)}catch(e){}};   // 読めないデータは、上書きする前に控えを残す
+  try{s=localStorage.getItem(LS);const j=JSON.parse(s||'{}')||{};raw=j.m||{};curId=j.cur||null}catch(e){keep()}this.last=s;
+  this.backup(Object.values(raw));M={};for(const id in raw){const x=raw[id];if(x&&x.id)try{M[x.id]=ingest(x)}catch(e){keep();console.warn(T('store.3'),id,e)}}
   // 古い版の試合と、end_reason がまだ入っていない「途中だけど試合終了」の試合は、読みこんだあと保存しなおす
   this.old=Object.values(raw).filter(x=>x&&x.id&&((x.sv||1)<4||(x.endW&&!x.end_reason))).map(x=>x.id);
   try{JSON.parse(localStorage.getItem(LSQ)||'[]').forEach(([id,op])=>this.queue.set(id,op))}catch(e){}},
  backup(list){const old=list.filter(m=>m&&m.id&&(m.sv||1)<4);if(!old.length)return;   // 変換前のデータを端末に残す（softtennis-note-v1-before-v4）
   try{const k=LS+'-before-v'+SCHEMA_V,prev=JSON.parse(localStorage.getItem(k)||'{}');old.forEach(m=>{if(!prev[m.id])prev[m.id]=JSON.parse(JSON.stringify(m))});localStorage.setItem(k,JSON.stringify(prev))}catch(e){}},
  docs(){const o={};for(const id in M)o[id]=toDoc(M[id]);return o},
- saveLocal(){try{localStorage.setItem(LS,JSON.stringify({m:this.docs(),cur:curId}))}catch(e){setSync(T('store.4'))}},
+ // 同じ端末の別の画面（タブ）が保存した試合を取りこむ（試合ごとに新しい方を残す。last＝この画面が最後に読んだ・書いた内容）。変わった試合のIDを返す
+ pull(){const ch=[];let s,o,b;try{s=localStorage.getItem(LS);if(!s||s===this.last)return ch;o=JSON.parse(s).m}catch(e){return ch}if(!o)return ch;
+  try{b=JSON.parse(this.last).m}catch(e){}b=b||{};this.last=s;const up=x=>x&&x.updated||0;
+  for(const id in o){const x=o[id],m=M[id];if(!x||!x.id||(m?up(x)<=up(m):b[id]&&up(x)<=up(b[id])))continue;
+   let w;try{w=ingest(x)}catch(e){continue}
+   if(m){Object.keys(m).forEach(k=>delete m[k]);Object.assign(m,w)}else M[id]=w;ch.push(id)}   // 画面がつかんでいる試合は、入れ物を変えずに中身だけ変える
+  for(const id in M)if(!o[id]&&b[id]&&up(M[id])<=up(b[id])){delete M[id];ch.push(id)}   // 別の画面で消した試合（こちらで続きを記録していれば残す）
+  return ch},
+ saveLocal(){this.pull();try{const s=JSON.stringify({m:this.docs(),cur:curId});localStorage.setItem(LS,s);this.last=s}catch(e){setSync(T('store.4'))}},
  saveQueue(){try{localStorage.setItem(LSQ,JSON.stringify([...this.queue]))}catch(e){}},
  // 試合を保存（端末にすぐ、クラウドには送信待ちを経由して）
  put(m){m.updated=Date.now();m.sv=SCHEMA_V;if(m.own===undefined)m.own='left';if(!m.source)m.source='scorenote';M[m.id]=m;this.saveLocal();this.enqueue(m.id,'put')},
@@ -116,7 +125,7 @@ const Store={
    try{if(!IS_ART&&navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}return}
   setSync(T('store.11'));
   try{const{docs,complete}=await this.remote.list(),ids=new Set();
-   this.backup(docs);docs.forEach(r=>{ids.add(r.id);if((r.sv||1)<SCHEMA_V)this.queue.set(r.id,'put');if(this.queue.has(r.id)&&M[r.id])return;if(!M[r.id]||(r.updated||0)>(M[r.id].updated||0))try{M[r.id]=ingest(r)}catch(e){}});
+   this.backup(docs);docs.forEach(r=>{ids.add(r.id);if(this.queue.get(r.id)==='del')return;if((r.sv||1)<SCHEMA_V)this.queue.set(r.id,'put');if(this.queue.has(r.id)&&M[r.id])return;if(!M[r.id]||(r.updated||0)>(M[r.id].updated||0))try{M[r.id]=ingest(r)}catch(e){}else if((M[r.id].updated||0)>(r.updated||0))this.queue.set(r.id,'put')});
    if(complete)Object.values(M).forEach(m=>{if(!ids.has(m.id)&&!this.queue.has(m.id))this.queue.set(m.id,'put')});
    this.migrate();this.saveLocal();this.saveQueue();render();this.flush()}
   catch(e){setSync(T('store.12'));clearTimeout(this.timer);this.timer=setTimeout(()=>this.flush(),30000)}}
@@ -126,4 +135,8 @@ const saveLocal=()=>Store.saveLocal();
 function persist(m){Store.put(m)}
 
 Store.loadLocal();Store.migrate();
+// 別の画面で変わったとき・この画面に戻ったとき。文字の入力中や「試合の情報」を直している間は、描き直さない
+function syncTabs(){const ch=Store.pull();if(!ch.length)return;if(ch.includes(curId)){if(editIdx!=null)sel={};editIdx=null;ytFixJ=null}
+ const a=document.activeElement;if(infoOpen||(document.hasFocus()&&a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))return;render()}
+addEventListener('storage',e=>{if(e.key===LS)syncTabs()});addEventListener('focus',syncTabs);addEventListener('pageshow',syncTabs);
 addEventListener('online',()=>{Store.status();Store.flush()});addEventListener('offline',()=>Store.status());
